@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1070" viewBox="0 0 1440 1070" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7386ac"/></marker></defs>
+<style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Arial,sans-serif} .title{font-weight:700;fill:#17243d} .body{fill:#576881}</style>
+<rect width="1440" height="1070" rx="24" fill="#f5f7fc"/>
+<text x="44" y="57" font-size="32" fill="#17243d" font-weight="700">HOW DOCUMENTS BECOME ANSWERS</text>
+<text x="44" y="91" font-size="21" fill="#576881" font-weight="400">Versioned inputs, lossless candidates, separate evaluation and a guarded answer path</text>
+<text x="44" y="143" font-size="22" fill="#17243d" font-weight="700">01  OFFLINE DATA PIPELINE</text>
+<rect x="44" y="171" width="326" height="139" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="64" y="194" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="82" y="215" font-size="23" fill="#3659d9" font-weight="700">Official sources</text>
+<text x="66" y="250" font-size="19" fill="#576881" font-weight="400">AXIS / OPTEX documents</text>
+<text x="66" y="279" font-size="19" fill="#576881" font-weight="400">Source URL + acquisition record</text>
+<path d="M 370 240 L 394 240" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="394" y="171" width="326" height="139" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="414" y="194" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="432" y="215" font-size="23" fill="#3659d9" font-weight="700">Preserve originals</text>
+<text x="416" y="250" font-size="19" fill="#576881" font-weight="400">data/raw/pdfs/</text>
+<text x="416" y="279" font-size="19" fill="#576881" font-weight="400">Deduplicate with SHA-256</text>
+<path d="M 720 240 L 744 240" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="744" y="171" width="326" height="139" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="764" y="194" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="782" y="215" font-size="23" fill="#3659d9" font-weight="700">Extract &amp; clean</text>
+<text x="766" y="250" font-size="19" fill="#576881" font-weight="400">pypdf → page-level JSONL</text>
+<text x="766" y="279" font-size="19" fill="#576881" font-weight="400">Conservative rules + line maps</text>
+<path d="M 1070 240 L 1094 240" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="1094" y="171" width="326" height="139" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="1114" y="194" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="1132" y="215" font-size="23" fill="#3659d9" font-weight="700">Build catalog</text>
+<text x="1116" y="250" font-size="19" fill="#576881" font-weight="400">database/sqlite/</text>
+<text x="1116" y="279" font-size="19" fill="#576881" font-weight="400">110 PDFs · 1,888 pages</text>
+<text x="44" y="359" font-size="22" fill="#17243d" font-weight="700">02  DEVELOPMENT PILOT  ·  SEPARATE FROM THE LIVE INDEX</text>
+<rect x="44" y="390" width="420" height="162" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="64" y="413" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="82" y="434" font-size="23" fill="#3659d9" font-weight="700">Candidate chunking</text>
+<text x="66" y="469" font-size="19" fill="#576881" font-weight="400">12 documents · 39 pages · 40 chunks</text>
+<text x="66" y="498" font-size="19" fill="#576881" font-weight="400">Page + offsets + hashes preserved</text>
+<text x="66" y="527" font-size="19" fill="#576881" font-weight="400">Complex layouts kept for review</text>
+<rect x="510" y="390" width="420" height="162" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="530" y="413" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="548" y="434" font-size="23" fill="#3659d9" font-weight="700">Evaluation &amp; inspection</text>
+<text x="532" y="469" font-size="19" fill="#576881" font-weight="400">50 draft cases; 36 with evidence</text>
+<text x="532" y="498" font-size="19" fill="#576881" font-weight="400">Page Hit@5: 31/36; span hit: 29/36</text>
+<text x="532" y="527" font-size="19" fill="#576881" font-weight="400">Provisional; human sign-off pending</text>
+<rect x="976" y="390" width="420" height="162" rx="16" fill="#fff8eb" stroke="#d8ad6d" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="996" y="413" width="5" height="25" rx="2" fill="#a76315"/>
+<text x="1014" y="434" font-size="23" fill="#a76315" font-weight="700">Review → production indexing</text>
+<text x="998" y="469" font-size="19" fill="#576881" font-weight="400">Recover layout &amp; verify facts</text>
+<text x="998" y="498" font-size="19" fill="#576881" font-weight="400">Embeddings + PostgreSQL / pgvector</text>
+<text x="998" y="527" font-size="19" fill="#576881" font-weight="400">Combined retrieval: not live yet</text>
+<path d="M 464 470 L 510 470" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<path d="M 930 470 L 976 470" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text x="44" y="607" font-size="22" fill="#17243d" font-weight="700">03  CURRENT ONLINE Q&amp;A PATH</text>
+<rect x="44" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="64" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="82" y="682" font-size="23" fill="#3659d9" font-weight="700">Question + user key</text>
+<text x="66" y="717" font-size="19" fill="#576881" font-weight="400">Keep model and version explicit</text>
+<path d="M 370 702 L 394 702" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="394" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="414" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="432" y="682" font-size="23" fill="#3659d9" font-weight="700">Keyword retrieval</text>
+<text x="416" y="717" font-size="19" fill="#576881" font-weight="400">Return source pages &amp; snippets</text>
+<path d="M 720 702 L 744 702" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="744" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="764" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="782" y="682" font-size="23" fill="#3659d9" font-weight="700">Evidence gate</text>
+<text x="766" y="717" font-size="19" fill="#576881" font-weight="400">No evidence → skip model call</text>
+<path d="M 1070 702 L 1094 702" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="1094" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="1114" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="1132" y="682" font-size="23" fill="#3659d9" font-weight="700">DeepSeek answer</text>
+<text x="1116" y="717" font-size="19" fill="#576881" font-weight="400">Validate citations; export trace</text>
+<rect x="44" y="809" width="1352" height="211" rx="16" fill="#eaf0ff"/>
+<text x="66" y="849" font-size="23" fill="#3659d9" font-weight="700">TRACEABILITY CONTRACT</text>
+<text x="66" y="889" font-size="20" fill="#576881" font-weight="400">Source URL + original PDF hash</text>
+<text x="66" y="920" font-size="20" fill="#576881" font-weight="400">Cleaning version + page-text hash → chunk page + character offsets</text>
+<text x="66" y="951" font-size="20" fill="#576881" font-weight="400">Question reference → retrieved evidence → citation IDs + request ID + export record</text>
+<text x="66" y="982" font-size="20" fill="#576881" font-weight="400">Candidate chunks stay unreviewed; a returned candidate does not prove an answer.</text>
+</svg>

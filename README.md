@@ -8,34 +8,15 @@
 
 覆盖视频监控、门禁、对讲和入侵报警，收录 **110 份官方 PDF，共 1,888 页**。
 
-![Sentinel 知识总览](reports/deployment/render_20261029/live-home.png)
+## 功能与技术架构
 
-## 核心功能
+![Sentinel 的核心功能、前后端协作和技术栈](docs/assets/readme/architecture-zh.svg)
 
-- **资料浏览**：按类别、品牌和型号筛选，在线预览 PDF。
-- **证据检索**：查询原始或清洗文本，定位资料和页码。
-- **DeepSeek 问答**：使用自己的 API Key，生成带来源引用的回答。
-- **过程追溯**：保留来源、哈希和处理记录，导出资料清单与问答记录。
+## 资料如何变成答案
 
-## 界面预览
+![从资料采集、清洗、候选切分和评测，到有证据约束的问答流程](docs/assets/readme/pipeline-zh.svg)
 
-<details>
-<summary><strong>DeepSeek 配置</strong> · 点击查看</summary>
-
-填写 Key → 应用 Key → 在“检索与问答”勾选“生成回答”。密钥仅用于当前页面会话，刷新后清除。
-
-![DeepSeek 会话配置](reports/development/deepseek_20261029/live-settings.png)
-
-</details>
-
-<details>
-<summary><strong>PDF 原件与来源</strong> · 点击查看</summary>
-
-检索证据可跳转到 PDF 对应页，并查看官方来源与文件哈希。
-
-![PDF 原件预览与页码定位](reports/deployment/render_20261029/live-pdf.png)
-
-</details>
+线上当前使用关键词检索与 DeepSeek API；候选切分和评测独立运行，正式向量与关系联合检索仍在开发中。
 
 ## 本地运行
 
@@ -70,4 +51,4 @@ uv run python backend/dev.py
 
 [开发与 API](docs/frontend-backend.md) · [数据规范](data/README.md) · [处理与评测](pipelines/evaluation/README.md) · [Render 部署](docs/render-deployment.md)
 
-<sub>截图来自已保存的真实界面；完整原件不随仓库分发，仓库提供可校验的只读资料库快照。免费演示实例休眠后，首次访问可能需要等待。</sub>
+<sub>完整原件不随仓库分发，仓库提供可校验的只读资料库快照。免费演示实例休眠后，首次访问可能需要等待。</sub>

@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1070" viewBox="0 0 1440 1070" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7386ac"/></marker></defs>
+<style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Arial,sans-serif} .title{font-weight:700;fill:#17243d} .body{fill:#576881}</style>
+<rect width="1440" height="1070" rx="24" fill="#f5f7fc"/>
+<text x="44" y="57" font-size="32" fill="#17243d" font-weight="700">资料是怎样变成答案的</text>
+<text x="44" y="91" font-size="21" fill="#576881" font-weight="400">输入有版本，候选可回溯，评测独立运行，回答受证据约束</text>
+<text x="44" y="143" font-size="22" fill="#17243d" font-weight="700">01  离线构建资料库</text>
+<rect x="44" y="171" width="326" height="139" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="64" y="194" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="82" y="215" font-size="23" fill="#3659d9" font-weight="700">官方资料</text>
+<text x="66" y="250" font-size="19" fill="#576881" font-weight="400">AXIS / OPTEX 设备文档</text>
+<text x="66" y="279" font-size="19" fill="#576881" font-weight="400">登记来源网址与采集记录</text>
+<path d="M 370 240 L 394 240" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="394" y="171" width="326" height="139" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="414" y="194" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="432" y="215" font-size="23" fill="#3659d9" font-weight="700">原件归档</text>
+<text x="416" y="250" font-size="19" fill="#576881" font-weight="400">data/raw/pdfs/</text>
+<text x="416" y="279" font-size="19" fill="#576881" font-weight="400">SHA-256 去重与完整性检查</text>
+<path d="M 720 240 L 744 240" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="744" y="171" width="326" height="139" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="764" y="194" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="782" y="215" font-size="23" fill="#3659d9" font-weight="700">提取与清洗</text>
+<text x="766" y="250" font-size="19" fill="#576881" font-weight="400">pypdf → 逐页 JSONL</text>
+<text x="766" y="279" font-size="19" fill="#576881" font-weight="400">保守规则 + 清洗前后行级映射</text>
+<path d="M 1070 240 L 1094 240" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="1094" y="171" width="326" height="139" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="1114" y="194" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="1132" y="215" font-size="23" fill="#3659d9" font-weight="700">资料目录入库</text>
+<text x="1116" y="250" font-size="19" fill="#576881" font-weight="400">database/sqlite/</text>
+<text x="1116" y="279" font-size="19" fill="#576881" font-weight="400">110 份 PDF · 1,888 页</text>
+<text x="44" y="359" font-size="22" fill="#17243d" font-weight="700">02  开发试验：独立于线上索引</text>
+<rect x="44" y="390" width="420" height="162" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="64" y="413" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="82" y="434" font-size="23" fill="#3659d9" font-weight="700">候选切分</text>
+<text x="66" y="469" font-size="19" fill="#576881" font-weight="400">12 份资料 · 39 页 · 40 个候选</text>
+<text x="66" y="498" font-size="19" fill="#576881" font-weight="400">保留来源页码、字符偏移与哈希</text>
+<text x="66" y="527" font-size="19" fill="#576881" font-weight="400">复杂表格和碎行保留整页待核验</text>
+<rect x="510" y="390" width="420" height="162" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="530" y="413" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="548" y="434" font-size="23" fill="#3659d9" font-weight="700">评测与原件抽查</text>
+<text x="532" y="469" font-size="19" fill="#576881" font-weight="400">50 道题草案，36 道带原文证据</text>
+<text x="532" y="498" font-size="19" fill="#576881" font-weight="400">页命中 31/36；证据覆盖 29/36</text>
+<text x="532" y="527" font-size="19" fill="#576881" font-weight="400">开发基线；正式人工签核待完成</text>
+<rect x="976" y="390" width="420" height="162" rx="16" fill="#fff8eb" stroke="#d8ad6d" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="996" y="413" width="5" height="25" rx="2" fill="#a76315"/>
+<text x="1014" y="434" font-size="23" fill="#a76315" font-weight="700">审核 → 正式入库</text>
+<text x="998" y="469" font-size="19" fill="#576881" font-weight="400">恢复布局，核对参数与适用条件</text>
+<text x="998" y="498" font-size="19" fill="#576881" font-weight="400">向量化 + PostgreSQL / pgvector</text>
+<text x="998" y="527" font-size="19" fill="#576881" font-weight="400">向量与关系联合检索尚未上线</text>
+<path d="M 464 470 L 510 470" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<path d="M 930 470 L 976 470" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
+<text x="44" y="607" font-size="22" fill="#17243d" font-weight="700">03  当前在线问答路径</text>
+<rect x="44" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="64" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="82" y="682" font-size="23" fill="#3659d9" font-weight="700">问题 + 用户 Key</text>
+<text x="66" y="717" font-size="19" fill="#576881" font-weight="400">保留型号、版本和问题条件</text>
+<path d="M 370 702 L 394 702" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="394" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="414" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="432" y="682" font-size="23" fill="#3659d9" font-weight="700">关键词召回</text>
+<text x="416" y="717" font-size="19" fill="#576881" font-weight="400">返回文档、页码与证据片段</text>
+<path d="M 720 702 L 744 702" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="744" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="764" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="782" y="682" font-size="23" fill="#3659d9" font-weight="700">证据与调用检查</text>
+<text x="766" y="717" font-size="19" fill="#576881" font-weight="400">没有证据 → 跳过模型调用</text>
+<path d="M 1070 702 L 1094 702" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="1094" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="1114" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="1132" y="682" font-size="23" fill="#3659d9" font-weight="700">DeepSeek 生成</text>
+<text x="1116" y="717" font-size="19" fill="#576881" font-weight="400">引用校验，返回可导出记录</text>
+<rect x="44" y="809" width="1352" height="211" rx="16" fill="#eaf0ff"/>
+<text x="66" y="849" font-size="23" fill="#3659d9" font-weight="700">每一步如何回到来源</text>
+<text x="66" y="889" font-size="20" fill="#576881" font-weight="400">来源网址 + PDF 原件哈希</text>
+<text x="66" y="920" font-size="20" fill="#576881" font-weight="400">清洗规则版本 + 页文本哈希 → 片段页码 + 原文字符偏移</text>
+<text x="66" y="951" font-size="20" fill="#576881" font-weight="400">评测题引用 → 召回证据 → 回答引用编号 + 调用编号 + 导出记录</text>
+<text x="66" y="982" font-size="20" fill="#576881" font-weight="400">候选片段仍待审核；检索到资料不等于有足够证据回答。</text>
+</svg>

@@ -8,34 +8,15 @@ Find device documentation, preview original PDFs, and ask DeepSeek questions gro
 
 **110 official PDFs · 1,888 pages**, covering video surveillance, access control, intercoms, and intrusion alarms.
 
-![Sentinel knowledge dashboard](reports/deployment/render_20261029/live-home.png)
+## Functions and architecture
 
-## Features
+![Sentinel functions, application architecture and technology stack](docs/assets/readme/architecture-en.svg)
 
-- **Browse documents** — Filter by category, brand, or model and preview PDFs.
-- **Find evidence** — Search raw or cleaned text and locate the source document and page.
-- **Ask DeepSeek** — Use your own API key to generate answers with source citations.
-- **Trace and export** — Keep source URLs, hashes, and processing records; export catalogs and Q&A records.
+## From documents to answers
 
-## Screenshots
+![Document acquisition, cleaning, candidate chunking, evaluation and evidence-grounded Q&A](docs/assets/readme/pipeline-en.svg)
 
-<details>
-<summary><strong>DeepSeek setup</strong> · Click to expand</summary>
-
-Enter your key → apply it → enable answer generation on the search page. The key stays in the current page session and is cleared on refresh.
-
-![DeepSeek session configuration](reports/development/deepseek_20261029/live-settings.png)
-
-</details>
-
-<details>
-<summary><strong>Original PDF and sources</strong> · Click to expand</summary>
-
-Open the cited PDF page and inspect its official source and file hash.
-
-![PDF preview and source-page navigation](reports/deployment/render_20261029/live-pdf.png)
-
-</details>
+The live application uses keyword retrieval and the DeepSeek API. Candidate chunking and evaluation run separately; production vector and relational retrieval are still in development.
 
 ## Run locally
 
@@ -70,4 +51,4 @@ The development pilot contains **12 documents, 40 candidate chunks, and 50 draft
 
 [Development and API](docs/frontend-backend.md) · [Data conventions](data/README.md) · [Processing and evaluation](pipelines/evaluation/README.md) · [Render deployment](docs/render-deployment.md)
 
-<sub>Screenshots are saved captures of the real application. Original PDFs are distributed separately; the repository includes a verifiable read-only catalog snapshot. The free demo may need time to wake after inactivity. The application UI and linked technical guides are currently in Chinese.</sub>
+<sub>Original PDFs are distributed separately; the repository includes a verifiable read-only catalog snapshot. The free demo may need time to wake after inactivity. The application UI and linked technical guides are currently in Chinese.</sub>

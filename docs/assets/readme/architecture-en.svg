@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1030" viewBox="0 0 1440 1030" role="img">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7386ac"/></marker></defs>
+<style>text{font-family:"Noto Sans CJK SC","PingFang SC","Microsoft YaHei",Arial,sans-serif} .title{font-weight:700;fill:#17243d} .body{fill:#576881}</style>
+<rect width="1440" height="1030" rx="24" fill="#f5f7fc"/>
+<text x="44" y="57" font-size="32" fill="#17243d" font-weight="700">SENTINEL  /  FUNCTIONS &amp; ARCHITECTURE</text>
+<text x="44" y="91" font-size="21" fill="#576881" font-weight="400">Official device documents → traceable evidence → cited answers</text>
+<rect x="44" y="123" width="326" height="135" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="64" y="146" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="82" y="167" font-size="23" fill="#3659d9" font-weight="700">Browse documents</text>
+<text x="66" y="202" font-size="19" fill="#576881" font-weight="400">Category / brand / model</text>
+<text x="66" y="231" font-size="19" fill="#576881" font-weight="400">PDF preview &amp; page navigation</text>
+<rect x="394" y="123" width="326" height="135" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="414" y="146" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="432" y="167" font-size="23" fill="#3659d9" font-weight="700">Find evidence</text>
+<text x="416" y="202" font-size="19" fill="#576881" font-weight="400">Raw or cleaned page text</text>
+<text x="416" y="231" font-size="19" fill="#576881" font-weight="400">Model-aware keyword ranking</text>
+<rect x="744" y="123" width="326" height="135" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="764" y="146" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="782" y="167" font-size="23" fill="#3659d9" font-weight="700">Ask DeepSeek</text>
+<text x="766" y="202" font-size="19" fill="#576881" font-weight="400">Bring your own API key</text>
+<text x="766" y="231" font-size="19" fill="#576881" font-weight="400">Citations &amp; error handling</text>
+<rect x="1094" y="123" width="326" height="135" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="1114" y="146" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="1132" y="167" font-size="23" fill="#3659d9" font-weight="700">Trace &amp; export</text>
+<text x="1116" y="202" font-size="19" fill="#576881" font-weight="400">Sources / hashes / page offsets</text>
+<text x="1116" y="231" font-size="19" fill="#576881" font-weight="400">Catalog &amp; Q&amp;A record export</text>
+<text x="44" y="303" font-size="22" fill="#17243d" font-weight="700">01  ONLINE APPLICATION</text>
+<rect x="44" y="334" width="380" height="182" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="64" y="357" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="82" y="378" font-size="23" fill="#3659d9" font-weight="700">frontend/</text>
+<text x="66" y="413" font-size="19" fill="#576881" font-weight="400">React + TypeScript + Vite</text>
+<text x="66" y="442" font-size="19" fill="#576881" font-weight="400">PDF.js  ·  browser-side PDF rendering</text>
+<text x="66" y="471" font-size="19" fill="#576881" font-weight="400">Session key stays in page memory</text>
+<rect x="494" y="334" width="386" height="182" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="514" y="357" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="532" y="378" font-size="23" fill="#3659d9" font-weight="700">backend/</text>
+<text x="516" y="413" font-size="19" fill="#576881" font-weight="400">Python + FastAPI + Uvicorn</text>
+<text x="516" y="442" font-size="19" fill="#576881" font-weight="400">Search / ask / PDF / export APIs</text>
+<text x="516" y="471" font-size="19" fill="#576881" font-weight="400">httpx  ·  official API requests</text>
+<rect x="954" y="334" width="442" height="123" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="974" y="357" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="992" y="378" font-size="23" fill="#3659d9" font-weight="700">SQLite  ·  CURRENT</text>
+<text x="976" y="413" font-size="19" fill="#576881" font-weight="400">Catalog + raw/cleaned page text</text>
+<text x="976" y="442" font-size="19" fill="#576881" font-weight="400">Verified snapshot restored at build</text>
+<rect x="954" y="487" width="442" height="123" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="974" y="510" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="992" y="531" font-size="23" fill="#3659d9" font-weight="700">DeepSeek  ·  OFFICIAL API</text>
+<text x="976" y="566" font-size="19" fill="#576881" font-weight="400">Question + retrieved evidence + user key</text>
+<text x="976" y="595" font-size="19" fill="#576881" font-weight="400">Validated citations → answer + trace ID</text>
+<path d="M 424 410 L 494 410" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<path d="M 880 384 L 954 384" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<path d="M 880 474 L 920 474 L 920 548 L 954 548" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<text x="442" y="389" font-size="15" fill="#3659d9" font-weight="400">HTTP</text>
+<text x="44" y="576" font-size="20" fill="#576881" font-weight="400">Source folders stay separate; the Render demo uses one same-origin container.</text>
+<text x="44" y="655" font-size="22" fill="#17243d" font-weight="700">02  REPOSITORY &amp; DELIVERY</text>
+<rect x="44" y="686" width="420" height="144" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="64" y="709" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="82" y="730" font-size="23" fill="#3659d9" font-weight="700">pipelines/ + data/</text>
+<text x="66" y="765" font-size="19" fill="#576881" font-weight="400">Collection → extraction → cleaning</text>
+<text x="66" y="794" font-size="19" fill="#576881" font-weight="400">pypdf / versioned rules / SHA-256</text>
+<rect x="510" y="686" width="420" height="144" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
+<rect x="530" y="709" width="5" height="25" rx="2" fill="#3659d9"/>
+<text x="548" y="730" font-size="23" fill="#3659d9" font-weight="700">GitHub → Docker → Render</text>
+<text x="532" y="765" font-size="19" fill="#576881" font-weight="400">Node build + Python API image</text>
+<text x="532" y="794" font-size="19" fill="#576881" font-weight="400">Read-only demo + health checks</text>
+<rect x="976" y="686" width="420" height="144" rx="16" fill="#fff8eb" stroke="#d8ad6d" stroke-width="2" stroke-dasharray="8 6"/>
+<rect x="996" y="709" width="5" height="25" rx="2" fill="#a76315"/>
+<text x="1014" y="730" font-size="23" fill="#a76315" font-weight="700">PostgreSQL + pgvector</text>
+<text x="998" y="765" font-size="19" fill="#576881" font-weight="400">Relational + vector prototype</text>
+<text x="998" y="794" font-size="19" fill="#576881" font-weight="400">Production integration pending</text>
+<path d="M 464 760 L 510 760" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
+<rect x="44" y="870" width="1352" height="113" rx="16" fill="#eaf0ff"/>
+<text x="66" y="909" font-size="21" fill="#3659d9" font-weight="700">IMPLEMENTED  ·  browse / keyword search / session-key DeepSeek / traceability</text>
+<text x="66" y="948" font-size="20" fill="#a76315" font-weight="400">DASHED = IN DEVELOPMENT  ·  formal review / production chunk index / vector + relational retrieval</text>
+</svg>
