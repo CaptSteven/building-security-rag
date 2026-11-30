@@ -2,7 +2,8 @@
 
 - collection/：来源发现、下载、离线整理与核验。
 - cleaning/：已实现全库提取、保守格式清洗、质量标记与核验后发布，见 cleaning/README.md。
-- chunking/：后续正式切分模块，尚未实现。后端 service.py 中已有的原型切分函数不代表真实语料已完成切分。
+- chunking/：已实现独立候选切分，未向正式索引发布。后端 service.py 中已有的原型切分函数不代表真实语料已完成切分。
+- evaluation/：十二份资料、五十题草案与离线基线，见 evaluation/README.md。
 - tests/：数据工程模块测试。
 
 在项目根目录运行，输出严格遵循 data/README.md；不需要启动后端或数据库服务：

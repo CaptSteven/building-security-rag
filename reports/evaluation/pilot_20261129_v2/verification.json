@@ -1,0 +1,15 @@
+{
+  "run_id": "pilot_20261129_v2",
+  "tests": "46 passed, 1 skipped",
+  "distinct_pdfs": 12,
+  "all_selected_pdf_hashes_verified": true,
+  "pages": 39,
+  "lossless_chunks": 40,
+  "quote_offsets_verified": 36,
+  "formal_library_unchanged": true,
+  "model_api_calls": 0,
+  "formal_human_approval": false,
+  "vector_index_created": false,
+  "visual_inspection": "12 selected pages, one per document; observations in inspection/observations.json",
+  "artifacts_verified": 7
+}

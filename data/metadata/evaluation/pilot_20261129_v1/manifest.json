@@ -1,0 +1,42 @@
+{
+  "run_id": "pilot_20261129_v1",
+  "created_at": "2026-11-30T01:55:17.016138+00:00",
+  "documents": 12,
+  "pages": 39,
+  "candidate_chunks": 40,
+  "cases": 50,
+  "by_category": {
+    "视频监控": 3,
+    "门禁": 3,
+    "对讲": 3,
+    "入侵报警": 3
+  },
+  "case_types": {
+    "supported": 36,
+    "insufficient_document": 8,
+    "compatibility_insufficiency": 6
+  },
+  "case_splits": {
+    "dev": 36,
+    "heldout": 14
+  },
+  "formal_human_approved_documents": 0,
+  "formal_index_published": false,
+  "oversize_candidates": 27,
+  "code_sha256": {
+    "pipelines/evaluation/pilot.py": "ea333fe019a9b36768acfa94c447c19e79489f2f630b246fd0cd753cee10bf35",
+    "pipelines/chunking/rules.py": "c56c6dbdb120b60da78075ed1e018aa42278f08fcafceb83dfdc87976b65bcaa",
+    "database/sqlite/pilot_schema.sql": "c0c0b043f7b69b307ce048b164adb91a78d6fcbada08a5ba13b39f454856d551",
+    "backend/src/security_rag/library.py": "81e444f2ac8fc5733ef6ea29009a318ff8e1ac26de08d53ab90a679e063779c6",
+    "uv.lock": "65247333273d17ce62d9543d20ab5d53f7c2dae81a1715071b6f6a332cd8cab5"
+  },
+  "files": {
+    "data/metadata/evaluation/pilot_20261129_v1/cases.jsonl": "1817cffe011d0122fa4d36d34ae5c90bd547a6c43ed5ead15d6e17fa1ceb0033",
+    "data/metadata/evaluation/pilot_20261129_v1/pages.jsonl": "4b6c92518f83ec8c3ffd81e381d6226b1c9bf5acd35a93a0b4b4953db4d62898",
+    "data/metadata/evaluation/pilot_20261129_v1/documents.json": "d7cc79b9d5d39624e66fbda6adebb5b46fe3b618fd2c537563a245b355744834",
+    "data/metadata/evaluation/pilot_20261129_v1/rules.json": "e898825abe17ece3ada963d83daeb09d35710ea49e8627028b299224052d867c",
+    "data/metadata/evaluation/pilot_20261129_v1/seed.json": "f6910ccefbe6df960a0e938b45bb357c633be1ccca08e2c3da3e832a9210ce20",
+    "data/processed/chunks/pilot_20261129_v1/candidates.jsonl": "97cb397df21d9c3a53e1ffa2e07e5ac077146bc3d32c465b91f751c30dace915",
+    "database/sqlite/pilot_20261129_v1/pilot.sqlite3": "88eaab9485b0303430fbb81a925881ec6e7fb9d2356eb8e2b705d50ac9caf11d"
+  }
+}

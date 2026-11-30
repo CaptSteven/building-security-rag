@@ -1,0 +1,86 @@
+[
+  {
+    "asset_id": "B0079",
+    "model": "AXIS M3015 Network Camera",
+    "page": 2,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0079-p2.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "B0086",
+    "model": "AXIS M2025-LE Network Camera",
+    "page": 1,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0086-p1.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "B0088",
+    "model": "AXIS M3016 Network Camera",
+    "page": 2,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0088-p2.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "B0038",
+    "model": "AXIS A1601 Network Door Controller",
+    "page": 2,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0038-p2.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "A004",
+    "model": "A1210",
+    "page": 2,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/A004-p2.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "B0044",
+    "model": "AXIS A1610-B Network Door Controller",
+    "page": 2,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0044-p2.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "B0052",
+    "model": "AXIS A8207-VE Mk II Network Video Door Station",
+    "page": 2,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0052-p2.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "B0055",
+    "model": "AXIS A8207-VE Network Video Door Station",
+    "page": 2,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0055-p2.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "B0062",
+    "model": "AXIS I8016-LVE Network Video Intercom",
+    "page": 1,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0062-p1.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "B0001",
+    "model": "AP2-20N",
+    "page": 2,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0001-p2.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "B0002",
+    "model": "AP-20NBR",
+    "page": 2,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0002-p2.png",
+    "status": "prepared_for_visual_review"
+  },
+  {
+    "asset_id": "B0003",
+    "model": "AP-360B",
+    "page": 2,
+    "image": "reports/evaluation/pilot_20261129_v2/inspection/B0003-p2.png",
+    "status": "prepared_for_visual_review"
+  }
+]

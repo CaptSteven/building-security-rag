@@ -1,0 +1,300 @@
+[
+  {
+    "id": "Q004",
+    "question": "M2025-LE 的内置红外照明最远距离是多少？",
+    "page_hit": false,
+    "span_hit": false,
+    "references": [
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0086",
+        "page": 1,
+        "start": 243,
+        "end": 266,
+        "quote": "surveillance\nup\nto\n15\nm",
+        "raw_pdf_sha256": "45712b96cc78a4e964661b7a72e26603c40aee63c2b1825f52d1c0b880fedc3a",
+        "cleaned_page_sha256": "88f45e3ebda0531e3873e6561a417bcf968e71eea9002bdba97a3a7c3e4b8619",
+        "source_page": "https://www.axis.com/products/axis-m2025-le/support",
+        "chunk_ids": [
+          "892d1e5a0f549435904a8ae6cab70e3d75fce66c1e0a97344aa72c0610c92022"
+        ]
+      }
+    ],
+    "retrieved": []
+  },
+  {
+    "id": "Q006",
+    "question": "M2025-LE 的水平与垂直视场角是多少？",
+    "page_hit": false,
+    "span_hit": false,
+    "references": [
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0086",
+        "page": 2,
+        "start": 184,
+        "end": 244,
+        "quote": "Horizontal\nfield\nof\nview:\n1\n15°\nV\nertical\nfield\nof\nview:\n64°",
+        "raw_pdf_sha256": "45712b96cc78a4e964661b7a72e26603c40aee63c2b1825f52d1c0b880fedc3a",
+        "cleaned_page_sha256": "fc6c5ec20fd7f79e9532b0e43cc984e9f6cae6e9586818e3b60d7a295f315b4f",
+        "source_page": "https://www.axis.com/products/axis-m2025-le/support",
+        "chunk_ids": [
+          "1d9d94b2402e34672843828c914b9cc8ff23f75df1f8508d3f3b7ce5e524ea3b"
+        ]
+      }
+    ],
+    "retrieved": []
+  },
+  {
+    "id": "Q012",
+    "question": "A1601 资料列出哪些 ONVIF Profile？",
+    "page_hit": true,
+    "span_hit": false,
+    "references": [
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0038",
+        "page": 2,
+        "start": 1951,
+        "end": 1988,
+        "quote": "ONVIF®\nProfile\nC\nand\nONVIF®\nProfile\nA",
+        "raw_pdf_sha256": "f90c9e062deaed60b4df1ee8f3826458702b71ee35f0f082476958f1a485cbf3",
+        "cleaned_page_sha256": "11eaa7b9e82e67fa81c9a05fa372a006c3104df98246ae09b39d071c8b99fccb",
+        "source_page": "https://www.axis.com/products/axis-a1601/support",
+        "chunk_ids": [
+          "30ea58bb5d856961ed0412f8d3b05c38a0ed7d75f883475ff4b6d35a8c79bfbf"
+        ]
+      }
+    ],
+    "retrieved": [
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0038",
+        "page": 2,
+        "sha256": "f90c9e062deaed60b4df1ee8f3826458702b71ee35f0f082476958f1a485cbf3"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0038",
+        "page": 1,
+        "sha256": "f90c9e062deaed60b4df1ee8f3826458702b71ee35f0f082476958f1a485cbf3"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0040",
+        "page": 30,
+        "sha256": "9515e3c9131c3f43d77037997c929214ae8cb975f1eb4b8bf1f78652cf5086cb"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0040",
+        "page": 29,
+        "sha256": "9515e3c9131c3f43d77037997c929214ae8cb975f1eb4b8bf1f78652cf5086cb"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0040",
+        "page": 24,
+        "sha256": "9515e3c9131c3f43d77037997c929214ae8cb975f1eb4b8bf1f78652cf5086cb"
+      }
+    ]
+  },
+  {
+    "id": "Q013",
+    "question": "A1210 可以控制几扇门？",
+    "page_hit": false,
+    "span_hit": false,
+    "references": [
+      {
+        "source_run_id": "security_sample_20261027T070841Z",
+        "asset_id": "A004",
+        "page": 1,
+        "start": 789,
+        "end": 818,
+        "quote": "Complete control for one door",
+        "raw_pdf_sha256": "50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00",
+        "cleaned_page_sha256": "c4e54229b78a19e3c20cde67f3791069c8493cdf66b94388b82fbed052b4b340",
+        "source_page": "https://www.axis.com/products/axis-a1210/support",
+        "chunk_ids": [
+          "a0108848ba2cdaa10fd5447a3f4045eabf9a0dee522d41d9125bb71c3be21ff5"
+        ]
+      }
+    ],
+    "retrieved": [
+      {
+        "source_run_id": "security_sample_20261027T070841Z",
+        "asset_id": "A004",
+        "page": 2,
+        "sha256": "50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00"
+      },
+      {
+        "source_run_id": "security_sample_20261027T070841Z",
+        "asset_id": "A006",
+        "page": 6,
+        "sha256": "089ae4a09caaf0888a8d344fd7e6d6c225f4ce13a4ac80d7c2a2eb2dc0ca71f7"
+      },
+      {
+        "source_run_id": "security_sample_20261027T070841Z",
+        "asset_id": "A007",
+        "page": 1,
+        "sha256": "051c3c4111997080c2f8025440ac8ec8396934dce903d90b308d9f4a161e6d0f"
+      },
+      {
+        "source_run_id": "security_sample_20261027T070841Z",
+        "asset_id": "A004",
+        "page": 4,
+        "sha256": "50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00"
+      },
+      {
+        "source_run_id": "security_sample_20261027T070841Z",
+        "asset_id": "A006",
+        "page": 8,
+        "sha256": "089ae4a09caaf0888a8d344fd7e6d6c225f4ce13a4ac80d7c2a2eb2dc0ca71f7"
+      }
+    ]
+  },
+  {
+    "id": "Q014",
+    "question": "How many OSDP or Wiegand readers can A1210 support per controller?",
+    "page_hit": false,
+    "span_hit": false,
+    "references": [
+      {
+        "source_run_id": "security_sample_20261027T070841Z",
+        "asset_id": "A004",
+        "page": 2,
+        "start": 58,
+        "end": 126,
+        "quote": "Up to 2 OSDP readers (multi-drop) or 1 Wiegand reader\nper controller",
+        "raw_pdf_sha256": "50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00",
+        "cleaned_page_sha256": "2a93959ae701c23eea816c97c7d16d9d129cf6afc585e430c14f9ba1b6d64f09",
+        "source_page": "https://www.axis.com/products/axis-a1210/support",
+        "chunk_ids": [
+          "14e022984775f9ff75176caffe291ea368d0df16a9a9857983b3591600b909df"
+        ]
+      }
+    ],
+    "retrieved": [
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0034",
+        "page": 2,
+        "sha256": "964facb0c249b863c850f4854f13677d78462cae7c49fcde02090667fb74aa2b"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0035",
+        "page": 9,
+        "sha256": "fee4363f04caaf26e791250ae56151e64bb52b5bdeaf6ab8e24ec4ed9ba073e1"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0035",
+        "page": 5,
+        "sha256": "fee4363f04caaf26e791250ae56151e64bb52b5bdeaf6ab8e24ec4ed9ba073e1"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0034",
+        "page": 3,
+        "sha256": "964facb0c249b863c850f4854f13677d78462cae7c49fcde02090667fb74aa2b"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0035",
+        "page": 6,
+        "sha256": "fee4363f04caaf26e791250ae56151e64bb52b5bdeaf6ab8e24ec4ed9ba073e1"
+      }
+    ]
+  },
+  {
+    "id": "Q022",
+    "question": "A8207-VE 不带 Mk II 型号的摄像头像素是多少？",
+    "page_hit": false,
+    "span_hit": false,
+    "references": [
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0055",
+        "page": 1,
+        "start": 209,
+        "end": 229,
+        "quote": "6 MP security camera",
+        "raw_pdf_sha256": "17153051ea21df4db2cc9efeadeaec099e5579b20a928fa7622cac110b360c01",
+        "cleaned_page_sha256": "df66d49e17fa1134c4ca85d4c2f2497bce4830d021a64c686d11c1288fb5fa30",
+        "source_page": "https://www.axis.com/products/axis-a8207-ve/support",
+        "chunk_ids": [
+          "4af47458b6c66a629a5520a2e376d0b53a6874f2497a8317bd928131d3d43416"
+        ]
+      }
+    ],
+    "retrieved": [
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0052",
+        "page": 2,
+        "sha256": "562b511adb0c645cb52e39dbb881cf12cf2ff547f7be36537115b7be92b8ec1a"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0052",
+        "page": 1,
+        "sha256": "562b511adb0c645cb52e39dbb881cf12cf2ff547f7be36537115b7be92b8ec1a"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0054",
+        "page": 1,
+        "sha256": "329416f6285932418ecda78acd8ac87d692dc69c8a2607e2c0978cab8a547f1d"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0053",
+        "page": 30,
+        "sha256": "2f760722420e0930fa32a00455cd7a77a1fdabc3aa46f1acb0d79242824c77bd"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0053",
+        "page": 1,
+        "sha256": "2f760722420e0930fa32a00455cd7a77a1fdabc3aa46f1acb0d79242824c77bd"
+      }
+    ]
+  },
+  {
+    "id": "Q030",
+    "question": "AP2-20N 的供电电压范围是多少？",
+    "page_hit": true,
+    "span_hit": false,
+    "references": [
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0001",
+        "page": 2,
+        "start": 2091,
+        "end": 2103,
+        "quote": "9.5 - 16V DC",
+        "raw_pdf_sha256": "a28b6650b201a87e725dc3e3a6b32e6dd671b03a79c217b2f15edb53586689bc",
+        "cleaned_page_sha256": "6adc705e689b17d137cfc3cd1dfe6e675348b23a6dc24fcd8e925aca4b81e42d",
+        "source_page": "https://www.optex-europe.com/support/downloads",
+        "chunk_ids": [
+          "ee1a47fc5e426144d7cfc4f2f89ce4c98ead386114a8abf8b8d5b26d0b830042"
+        ]
+      }
+    ],
+    "retrieved": [
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0001",
+        "page": 2,
+        "sha256": "a28b6650b201a87e725dc3e3a6b32e6dd671b03a79c217b2f15edb53586689bc"
+      },
+      {
+        "source_run_id": "bulk_pdf_20261027T074245Z",
+        "asset_id": "B0001",
+        "page": 1,
+        "sha256": "a28b6650b201a87e725dc3e3a6b32e6dd671b03a79c217b2f15edb53586689bc"
+      }
+    ]
+  }
+]

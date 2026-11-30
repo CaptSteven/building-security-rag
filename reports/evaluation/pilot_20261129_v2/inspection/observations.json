@@ -1,0 +1,102 @@
+{
+  "scope": "每份资料抽查一个指定页面，共12页；不是39页全量审核，也不是人工签核",
+  "formal_human_approval": false,
+  "items": [
+    {
+      "asset_id": "B0079",
+      "model": "AXIS M3015 Network Camera",
+      "page": 2,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0079-p2.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第2页为双栏规格表，镜头2.8 mm / F2.0 可见；正文提取存在碎行，不能凭无自动标记认定高质量。"
+    },
+    {
+      "asset_id": "B0086",
+      "model": "AXIS M2025-LE Network Camera",
+      "page": 1,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0086-p1.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第1页确认 IR up to 15 m 与 115°；第2页视场角参数尚未在本轮图像抽查。"
+    },
+    {
+      "asset_id": "B0088",
+      "model": "AXIS M3016 Network Camera",
+      "page": 2,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0088-p2.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第2页确认4:3的132°/96°，与16:9的152°/80°分列；不能丢失比例条件。"
+    },
+    {
+      "asset_id": "B0038",
+      "model": "AXIS A1601 Network Door Controller",
+      "page": 2,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0038-p2.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第2页读卡器最多2个、OSDP Secure Channel、ONVIF Profile C/A 可见；是双栏布局。"
+    },
+    {
+      "asset_id": "A004",
+      "model": "A1210",
+      "page": 2,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/A004-p2.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第2页确认2 OSDP或1 Wiegand；DC 2100 mA与PoE 1400 mA分别对应不同条件。"
+    },
+    {
+      "asset_id": "B0044",
+      "model": "AXIS A1610-B Network Door Controller",
+      "page": 2,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0044-p2.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第2页确认4 OSDP或2 Wiegand、12 V DC备用；页脚带固件与许可证条件。"
+    },
+    {
+      "asset_id": "B0052",
+      "model": "AXIS A8207-VE Mk II Network Video Door Station",
+      "page": 2,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0052-p2.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第2页确认180°/120°、双向全双工；HID凭证有非keyfob等限制，不泛化为任意凭证支持。"
+    },
+    {
+      "asset_id": "B0055",
+      "model": "AXIS A8207-VE Network Video Door Station",
+      "page": 2,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0055-p2.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第2页确认ARTPEC-6和双向全双工；HID iCLASS表项为UID only，与Mk II不可混合。"
+    },
+    {
+      "asset_id": "B0062",
+      "model": "AXIS I8016-LVE Network Video Intercom",
+      "page": 1,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0062-p1.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第1页确认5 MP、PoE、IP66/IP69 with wall-mount。"
+    },
+    {
+      "asset_id": "B0001",
+      "model": "AP2-20N",
+      "page": 2,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0001-p2.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第2页表格确认Power Input 9.5–16 V DC；布局包括图示和表格，不能按纯文本顺序推断所有行列。"
+    },
+    {
+      "asset_id": "B0002",
+      "model": "AP-20NBR",
+      "page": 2,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0002-p2.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第2页文字说明AP-20NBR节电120秒默认/5秒；AP-20NB(C)与NBR(C)两列供电不同，保持分列。"
+    },
+    {
+      "asset_id": "B0003",
+      "model": "AP-360B",
+      "page": 2,
+      "image": "reports/evaluation/pilot_20261129_v2/inspection/B0003-p2.png",
+      "status": "prepared_for_visual_review",
+      "agent_visual_observation": "第2页图表明确φ6 m at mounting height 4.5 m；B/BR型号列及不同电压、报警参数不能合并。"
+    }
+  ]
+}
