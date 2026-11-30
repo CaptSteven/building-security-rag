@@ -1,0 +1,2 @@
+# CSV 使用标准 CRLF 行结束，保持证据文件字节不变。
+*.csv whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol

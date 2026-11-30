@@ -1,4 +1,12 @@
-# 楼宇安保设备 RAG 知识库
+# Sentinel · 楼宇安保设备知识库
+
+> 面向楼宇安保资料的工作台：浏览官方文档、预览 PDF，并检索可追溯的关键词证据。
+
+**技术栈：** React / TypeScript / Vite · Python · SQLite · PostgreSQL
+
+**使用边界：** 原始 PDF 和数据库未包含在公开仓库；向量检索尚未开放，克隆后需按文档恢复数据。
+
+---
 
 前端、后端、离线数据处理、数据库及数据文件分开管理。现有 110 份经 SHA-256 去重的官方 PDF，覆盖四类设备，共 1,888 页，约 299 MB。110 份 PDF 的 1,888 页均已提取并完成保守格式清洗；186 页发生格式变化，550 页有自动核验标记（涉及 66 份资料）。人工核验尚未完成；12份开发样本已有独立候选切分，正式索引与向量化尚未完成。独立前端已实现，支持资料浏览、PDF 预览、来源追溯和关键词证据检索。
 
@@ -42,8 +50,8 @@ RAG/
 ## 资料入口
 
 - [资料目录和文件链接](reports/library/README.md)
-- [清洗切分前的 PDF 原件](data/raw/pdfs/)
-- [SQLite 资料目录库](database/sqlite/library.sqlite3)
+- PDF 原件：不随公开仓库分发，恢复步骤见 [GitHub 上传范围](docs/github.md)。
+- SQLite 资料目录库：不随公开仓库分发，需按恢复说明重建。
 - [资料清单](reports/library/catalog.json)
 - [未成功下载与待人工处理清单](reports/library/MANUAL_ACTIONS.md)
 
@@ -83,7 +91,7 @@ uv run uvicorn security_rag.api:app --host 127.0.0.1 --port 8000
 
 [后端说明](backend/README.md) · [离线采集入口](pipelines/README.md) · [数据库说明](database/README.md) · [数据分层规范](data/README.md)
 
-最新批次已完成官方 PDF 扩充；此前目录迁移记录保留在 logs/migrations/。前后端工作台已接入本地资料目录，模型与向量服务尚未就绪。关系/向量仍共享同一 PostgreSQL 实例。SQLite 资料目录可离线使用；PostgreSQL 端到端集成验证仍待完成。
+最新批次已完成官方 PDF 扩充；此前目录迁移记录保留在 logs/migrations/。前后端工作台已接入本地资料目录和 DeepSeek 会话 API，正式向量服务尚未就绪。关系/向量仍共享同一 PostgreSQL 实例。SQLite 资料目录可离线使用；PostgreSQL 端到端集成验证仍待完成。
 
 本轮清洗：[处理报告](reports/processing/cleaning_20261027T084605Z/README.md) · [清洗操作说明](pipelines/cleaning/README.md)。
 
@@ -104,3 +112,4 @@ DeepSeek 直接接入：[网页操作、API 请求与验证范围](docs/deepseek
 ## 开发样本与评测闭环
 
 已建立四类各3份的12份样本、39页、40个候选片段和50题评测草案。当前关键词检索暂定基线为页命中31/36、答案证据覆盖29/36；人工签核与正式向量入库待完成。见 [核验报告](reports/evaluation/pilot_20261129_v2/README.md)、[操作与评测口径](pipelines/evaluation/README.md)。
+<!-- 更新备注：YANG KAISEN，2026-11-11；改写与核对依据见工作区变更记录。 -->
