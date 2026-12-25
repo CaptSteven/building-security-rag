@@ -90,3 +90,79 @@ def test_exact_model_ranks_above_long_generic_page(local_library):
     result=local_library.post('/api/library/search',json={'question':'Does Test-CAM support PoE?'}).json()
     assert result['evidence'][0]['asset_id']=='A1'
     assert result['evidence'][0]['retrieval_score']>result['evidence'][1]['retrieval_score']
+
+
+@pytest.fixture
+def indexed_catalog(local_library):
+    import hashlib
+    from pipelines.retrieval import build
+
+    path = library.settings().library_database
+    pages = {
+        'A1': 'Test\nX1234\nLE\n' + '无关段落\n' * 400 + 'Horizontal field of view: 71°. ONVIF Profile S.',
+        'A2': 'Horizontal field of view: 127°. SIP. ONVIF Profile S.',
+    }
+    with sqlite3.connect(path) as db:
+        db.execute("UPDATE devices SET model='X1234-LE'")
+        db.execute("INSERT INTO devices VALUES ('run','dev2','Other','X1234-LE-B','门禁','https://example.com')")
+        db.execute("UPDATE assets SET device_id='dev2' WHERE asset_id='A2'")
+        db.execute("INSERT INTO processing_runs VALUES ('clean-test','v1','a','b','manifest','hash','{}','{}')")
+        for key, text in pages.items():
+            pdf = 'h' + key[-1]
+            db.execute("INSERT OR REPLACE INTO pages VALUES (?,?,?,?,?)", ('run', key, 1, text, pdf))
+            db.execute("INSERT INTO cleaned_pages VALUES (?,?,?,?,?,?,?,?,?)",
+                       ('run', key, 1, text, pdf, 'raw', hashlib.sha256(text.encode()).hexdigest(), 'clean-test', '[]'))
+        db.execute("INSERT INTO pages VALUES ('run','A1',2,'','h1')")
+        db.execute("INSERT INTO cleaned_pages VALUES (?,?,?,?,?,?,?,?,?)",
+                   ('run','A1',2,'','h1','raw',hashlib.sha256(b'').hexdigest(),'clean-test','["empty_or_image_page"]'))
+    build(path)
+    return local_library, path, pages
+
+
+def test_sparse_search_model_scope_excerpt_and_trace(indexed_catalog):
+    client, _, pages = indexed_catalog
+    summary = client.get('/api/library/summary').json()
+    assert summary['search_index']['pages'] == 2 and summary['clean_pages'] == 3
+    assert client.get('/api/library/processing').json()['excluded_pages'][0]['page'] == 2
+    body = dict(question='X1234-LE 的视场角', mode='hybrid', text_source='cleaned')
+    data = client.post('/api/library/search', json=body).json()
+    assert len(data['evidence']) == 1
+    hit = data['evidence'][0]
+    assert hit['asset_id'] == 'A1' and '71°' in hit['content']
+    assert hit['start'] > 0 and pages['A1'][hit['start']:hit['end']] == hit['content']
+    assert 0 < hit['cosine'] <= 1 and hit['processing_run_id'] == 'clean-test'
+    assert data['retrieval']['translations']['视场角'] == 'field view'
+    assert client.post('/api/library/search', json={**body,'text_source':'raw'}).status_code == 422
+    for override in ({'brand':'Other'}, {'category':'门禁'}, {'device_model':'X1234-LE-B'},
+                     {'kind':'manual'}, {'protocol':'SIP'}, {'question':'X9999 ONVIF'}):
+        assert not client.post('/api/library/search', json={**body, **override}).json()['evidence']
+    for mode in ('keyword','hybrid'):
+        scoped = {**body, 'mode':mode, 'question':'ONVIF', 'protocol':'SIP', 'device_model':'X1234-LE-B'}
+        data = client.post('/api/library/search', json=scoped).json()
+        assert data['indexed_documents'] == data['indexed_pages'] == 1
+        assert [e['asset_id'] for e in data['evidence']] == ['A2']
+
+
+def test_stale_index_cannot_be_used_and_rebuild_checks_page_hash(indexed_catalog):
+    from pipelines.retrieval import build
+    client, path, _ = indexed_catalog
+    with sqlite3.connect(path) as db:
+        db.execute("UPDATE cleaned_pages SET text='replacement ONVIF' WHERE asset_id='A1' AND page=1")
+    assert client.get('/api/library/summary').json()['search_index'] is None
+    body = dict(question='ONVIF', text_source='cleaned')
+    assert client.post('/api/library/search', json={**body, 'mode':'hybrid'}).status_code == 409
+    assert client.post('/api/library/search', json=body).json()['evidence']
+    with pytest.raises(ValueError, match='来源校验失败'):
+        build(path)
+
+
+@pytest.mark.parametrize('question', ['X1234-LE 的市场价和 ONVIF 版本？','能保证 X1234-LE 与所有 ONVIF 平台兼容吗？'])
+def test_unsupported_claims_keep_sources_and_skip_generation(indexed_catalog, question, monkeypatch):
+    from security_rag import deepseek
+    client, _, _ = indexed_catalog
+    monkeypatch.setattr(deepseek, 'call_official', lambda *a: pytest.fail('unexpected external call'))
+    response = client.post('/api/library/ask', headers={'X-DeepSeek-Key':'fictional-local-test-key'},
+                           json={'question':question, 'mode':'hybrid','text_source':'cleaned','model':'deepseek-flash'})
+    data = response.json()
+    assert data['evidence'] and data['answer'] is None and data['warnings']
+    assert data['generation']['status'] == 'insufficient_evidence'

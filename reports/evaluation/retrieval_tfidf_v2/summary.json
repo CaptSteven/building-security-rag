@@ -1,0 +1,42 @@
+{
+  "pilot": "pilot_20261129_v2",
+  "cases_sha256": "1817cffe011d0122fa4d36d34ae5c90bd547a6c43ed5ead15d6e17fa1ceb0033",
+  "index": {
+    "version": "page-tfidf-v2",
+    "library_sha256": "6595673a857a6bcd91b9971fff7a205577527300312d0634112a14bf49ff21b5",
+    "documents": 104,
+    "pages": 1848,
+    "vocabulary": 17886
+  },
+  "source_sha256": {
+    "backend/src/security_rag/library.py": "f17d40b3c111be6cc36bc41975a39144fba8007addd24993aaf21ae05abc5754",
+    "backend/src/security_rag/retrieval.py": "ad7d7af15f6d90fbb3b0adbb413e03971dc93e1bc5956bd325a0c347b1e0ca5c",
+    "database/sqlite/retrieval_schema.sql": "2fa98df883e68c5ee7aa433e6dec9a6c1891f353e68d9940a262ede35b7ead46",
+    "pipelines/retrieval.py": "0f6c621438e8e99f10dbdf426d961a442354b69f6aa64c2e1e54ac3a70336534",
+    "pipelines/evaluation/compare_retrieval.py": "8f24789f19eb9924a02adf8fbd0c797e0dca674caa8dd622c527f0e541a196fe"
+  },
+  "limitations": "Development questions inspected during tuning. No independent test, human approval or generation.",
+  "source_documents": 110,
+  "cleaned_pages": 1888,
+  "positive": 36,
+  "negative": 14,
+  "top_k": 5,
+  "metrics": {
+    "keyword": {
+      "page_hits": 31,
+      "span_hits": 29,
+      "mrr_at_5": 0.6944,
+      "negative_with_candidates": 14,
+      "negative_blocked_by_rule": 14,
+      "positive_blocked_by_rule": 0
+    },
+    "hybrid": {
+      "page_hits": 36,
+      "span_hits": 36,
+      "mrr_at_5": 0.8134,
+      "negative_with_candidates": 8,
+      "negative_blocked_by_rule": 14,
+      "positive_blocked_by_rule": 0
+    }
+  }
+}

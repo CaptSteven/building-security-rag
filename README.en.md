@@ -16,7 +16,7 @@ Find device documentation, preview original PDFs, and ask DeepSeek questions gro
 
 ![Document acquisition, cleaning, candidate chunking, evaluation and evidence-grounded Q&A](docs/assets/readme/pipeline-en.svg)
 
-The live application uses keyword retrieval and the DeepSeek API. Candidate chunking and evaluation run separately; production vector and relational retrieval are still in development.
+Try **“Which reader protocols does A1601 support?”** Hybrid search combines catalog filters and TF-IDF page vectors. Filter by category, brand, model, document type or protocol mention. Click a citation to open the original PDF page.
 
 ## Run locally
 
@@ -28,6 +28,7 @@ cd building-security-rag
 uv sync --group collection --group dev
 npm --prefix frontend ci
 uv run python -m pipelines.deployment.snapshot restore
+uv run python -m pipelines.retrieval
 npm --prefix frontend run build
 uv run python backend/dev.py
 ```
@@ -38,14 +39,14 @@ Open **http://127.0.0.1:5173/**. Skip snapshot restoration if the catalog alread
 
 | Available | In development |
 |---|---|
-| Document browsing, keyword search, and DeepSeek integration | Human review and complex-table recovery |
-| Page-level extraction and conservative cleaning for 110 documents | Candidate chunking and combined vector/relational retrieval |
+| Document browsing, keyword and hybrid search, DeepSeek Q&A | Human review and complex-table recovery |
+| Sparse vectors for 1,848 pages across 104 documents | OCR and pgvector semantic search over reviewed chunks |
 
-The development pilot contains **12 documents, 40 candidate chunks, and 50 draft evaluation cases**. [View the evaluation report](reports/evaluation/pilot_20261129_v2/README.md). Candidate chunks have not entered the production index, and vector search is not yet available. Actual DeepSeek generation requires a valid key and is billed to its owner.
+See the [retrieval comparison](reports/evaluation/retrieval_tfidf_v2/README.md) for all 50 development questions. The processing page lists 40 pages without usable search terms. Retrieval is free. Generating answers uses your own DeepSeek key.
 
 ## Stack and documentation
 
-**React · TypeScript · Vite · FastAPI · SQLite · PostgreSQL / pgvector (prototype)**
+**React · TypeScript · Vite · FastAPI · SQLite · TF-IDF · PostgreSQL / pgvector (prototype)**
 
 `frontend/` UI · `backend/` API · `pipelines/` data processing · `database/` databases · `data/` source and derived data
 

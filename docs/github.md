@@ -27,6 +27,7 @@ npm --prefix frontend ci
 
 ```bash
 uv run --group collection python -m pipelines.collection.build_library --minimum 100
+uv run python -m pipelines.retrieval
 uv run --group collection pytest -q
 npm --prefix frontend run build
 uv run python backend/dev.py
@@ -34,7 +35,7 @@ uv run python backend/dev.py
 
 构建脚本读取已登记的原件及文本产物，校验哈希后写入 database/sqlite/library.sqlite3。缺少原件时不要伪造文件或改写清单；先完成复制。历史每批次的 catalog.sqlite3 如需完整恢复，可另行从原工作区 database/sqlite/ 复制；总库重建不依赖它们。
 
-4. 打开 http://127.0.0.1:5173/。PostgreSQL、向量索引和远程模型需按 backend/README.md 单独配置；当前语料尚未切分或向量化。
+4. 打开 http://127.0.0.1:5173/。页级混合检索无需外部服务。PostgreSQL 原型和远程模型按 backend/README.md 单独配置。
 
 ## 后续提交
 

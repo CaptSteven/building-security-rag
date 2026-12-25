@@ -12,8 +12,11 @@ COPY pyproject.toml uv.lock ./
 COPY backend/ backend/
 RUN uv sync --frozen --no-dev --no-editable
 COPY pipelines/deployment/ pipelines/deployment/
+COPY pipelines/retrieval.py pipelines/
+COPY database/sqlite/retrieval_schema.sql database/sqlite/
 COPY database/snapshots/ database/snapshots/
 RUN uv run --no-sync python -m pipelines.deployment.snapshot restore
+RUN SECURITY_RAG_ROOT=/app uv run --no-sync python -m pipelines.retrieval
 COPY --from=frontend /build/frontend/dist/ frontend/dist/
 ENV REMOTE_PDF_ENABLED=true PYTHONUNBUFFERED=1 SECURITY_RAG_ROOT=/app
 RUN useradd --create-home appuser && chown -R appuser:appuser /app

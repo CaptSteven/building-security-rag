@@ -11,4 +11,5 @@ frontend/dist
 data
 logs
 reports
-database/sqlite
+database/sqlite/*
+!database/sqlite/retrieval_schema.sql

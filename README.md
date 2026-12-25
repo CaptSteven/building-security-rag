@@ -16,7 +16,7 @@
 
 ![从资料采集、清洗、候选切分和评测，到有证据约束的问答流程](docs/assets/readme/pipeline-zh.svg)
 
-线上当前使用关键词检索与 DeepSeek API；候选切分和评测独立运行，正式向量与关系联合检索仍在开发中。
+试搜 **「A1601 读卡协议」**。混合检索结合设备目录与 TF-IDF 页向量，可按品牌、型号、类别、资料类型和页内协议筛选。点击引用可回到 PDF 原页。
 
 ## 本地运行
 
@@ -28,6 +28,7 @@ cd building-security-rag
 uv sync --group collection --group dev
 npm --prefix frontend ci
 uv run python -m pipelines.deployment.snapshot restore
+uv run python -m pipelines.retrieval
 npm --prefix frontend run build
 uv run python backend/dev.py
 ```
@@ -38,14 +39,14 @@ uv run python backend/dev.py
 
 | 已可用 | 开发中 |
 |---|---|
-| 资料浏览、关键词检索、DeepSeek 接口 | 人工核验、复杂表格恢复 |
-| 110 份资料的逐页提取与保守清洗 | 候选切分、向量与关系联合检索 |
+| 资料浏览、关键词与混合检索、DeepSeek 问答 | 人工核验、复杂表格恢复 |
+| 104 份资料、1,848 页已建稀疏向量索引 | 图像页识别、审核后的 pgvector 语义检索 |
 
-开发样本已建立 **12 份资料、40 个候选片段、50 道评测草案**。[查看评测报告](reports/evaluation/pilot_20261129_v2/README.md)。候选片段未进入正式索引，向量检索尚未开放；DeepSeek 真实生成需使用有效 Key，按本人账户用量计费。
+[检索对照报告](reports/evaluation/retrieval_tfidf_v2/README.md)记录了 50 道开发题的结果。40 页缺少有效检索词，可在「数据处理」中查看。检索免费，生成回答使用自己的 DeepSeek Key。
 
 ## 技术与文档
 
-**React · TypeScript · Vite · FastAPI · SQLite · PostgreSQL / pgvector（原型）**
+**React · TypeScript · Vite · FastAPI · SQLite · TF-IDF · PostgreSQL / pgvector（原型）**
 
 `frontend/` 前端 · `backend/` 后端 · `pipelines/` 数据处理 · `database/` 数据库 · `data/` 分层资料
 

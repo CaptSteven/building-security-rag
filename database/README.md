@@ -28,7 +28,7 @@ SELECT category,count(DISTINCT sha256) FROM downloaded_pdfs GROUP BY category;
 
 ## 文本处理追溯
 
-总库 pages 保留原始提取文本；cleaned_pages 保存保守清洗文本，通过 (run_id, asset_id, page) 关联，记录原始/清洗文本哈希、PDF 哈希、处理批次与质量标记。processing_runs 记录规则版本、处理清单路径/哈希及统计。当前两层各 1,888 页，向量索引仍未建立。
+总库 pages 保留原始提取文本；cleaned_pages 保存保守清洗文本，通过 (run_id, asset_id, page) 关联，记录原始/清洗文本哈希、PDF 哈希、处理批次与质量标记。processing_runs 记录规则版本、处理清单路径/哈希及统计。当前两层各 1,888 页。`uv run python -m pipelines.retrieval` 在总库旁生成独立的 `library.tfidf.sqlite3`，表结构在 `retrieval_schema.sql`。该索引绑定总库 SHA-256 和分词版本。更新总库后需重建，旧索引无法用于查询。
 
 ```sql
 SELECT count(*) FROM pages;

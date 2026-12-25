@@ -19,12 +19,13 @@
 |---|---|---|
 | POST /api/library/deepseek/check | X-DeepSeek-Key | 读取官方模型列表，返回支持的模型 ID；不生成文本 |
 | POST /api/library/ask | X-DeepSeek-Key + 下方 JSON | 真实页文本检索、官方生成、引用编号校验 |
-| POST /api/library/search | 原有请求 | 保留不依赖模型的关键词检索；生产版仍禁止通过 generate=true 使用服务器公共密钥 |
+| POST /api/library/search | 原有请求 | 支持关键词或页级混合检索。公开版禁止通过 generate=true 使用服务器公共密钥 |
 
 ```json
 {
   "question": "Does A1210 support PoE?",
   "category": "门禁",
+  "mode": "hybrid",
   "text_source": "cleaned",
   "top_k": 6,
   "model": "deepseek-flash"
@@ -33,7 +34,7 @@
 
 模型支持 deepseek-flash 与 deepseek-v4-pro，默认 Flash。新 /ask 固定调用官方 POST /chat/completions，stream=false、thinking disabled、max_tokens=1024，不做自动重试。聊天输出限制与引用验证不代表回答事实已经正确。
 
-响应保持 evidence / answer / warnings，并增加 generation：request_id、provider、model、status、usage、cited_sources、duration_ms、error_code。status 可为 completed / failed / no_evidence。未检索到证据时不调用生成 API；密钥格式合法性校验仍先执行，但这不代表密钥已被上游验证。
+响应保持 evidence / answer / warnings，并增加 generation：request_id、provider、model、status、usage、cited_sources、duration_ms、error_code。status 可为 completed / failed / no_evidence / insufficient_evidence。价格与无条件兼容问题命中范围规则时返回 insufficient_evidence，保留候选页并跳过生成。未检索到证据时不调用生成 API；密钥格式合法性校验仍先执行，但这不代表密钥已被上游验证。
 
 失败时保留 evidence，answer 为 null，warnings 给出脱敏原因。覆盖无效 Key、余额不足、限流、超时、错误响应、引用缺失或无效、输出截断。不要把 HTTP 200 当作生成完成，应检查 generation.status。缺少 Key 返回 401，本服务限流返回 429。
 

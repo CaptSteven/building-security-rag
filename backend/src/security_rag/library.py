@@ -1,5 +1,6 @@
 """本地资料目录的只读服务。与 PostgreSQL RAG 服务、原始资料分层隔离。"""
 import csv
+import hashlib
 import io
 import json
 import re
@@ -12,6 +13,7 @@ from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 from .config import PROJECT_ROOT, settings
 from .providers import Providers
+from .retrieval import attach_index, excerpt, ranked_pages
 
 router = APIRouter(prefix='/api/library', tags=['本地资料库'])
 
@@ -62,6 +64,7 @@ def where(q='',category='',brand='',kind='',extraction=''):
 @router.get('/summary')
 def summary():
     with database() as db:
+        index=attach_index(db,settings().library_database)
         rows=db.execute(SELECT+" WHERE a.status='downloaded' AND lower(a.path) LIKE '%.pdf'").fetchall()
         total_text=db.execute('SELECT count(*) FROM pages').fetchone()[0]
         runs=[dict(r) for r in db.execute('SELECT * FROM runs ORDER BY run_id DESC')]
@@ -82,7 +85,10 @@ def summary():
                 categories=dict(Counter(r['category'] for r in docs)),brands=dict(Counter(r['brand'] for r in docs)),
                 kinds=dict(Counter(r['kind'] for r in docs)),groups=len({r['device_id'] for r in docs}),runs=runs,
                 clean_documents=clean_count,clean_pages=clean_pages,quality_flagged_pages=flagged_pages,quality_flagged_documents=flagged_docs,
-                reviewed_documents=sum(json.loads(r["metadata_json"]).get("review_status")=="verified" for r in docs),chunk_documents=0,vector_documents=0)
+                reviewed_documents=sum(json.loads(r["metadata_json"]).get("review_status")=="verified" for r in docs),
+                chunk_documents=0,vector_documents=index["documents"] if index else 0,
+                search_index=index,search_facets=[dict(zip(("category","brand","model","kind"),item))
+                    for item in sorted({tuple(r[k] or '' for k in ('category','brand','model','kind')) for r in rows})])
 
 
 @router.get('/documents')
@@ -142,62 +148,141 @@ def pdf_file(run_id:str,asset_id:str):
 
 
 class SearchBody(BaseModel):
-    question:str=Field(min_length=1,max_length=1000)
-    category:str=''
-    generate:bool=False
-    top_k:int=Field(default=6,ge=1,le=12)
-    text_source:Literal["raw","cleaned"]="raw"
+    question: str = Field(min_length=1, max_length=1000)
+    category: str = Field(default="", max_length=80)
+    brand: str = Field(default="", max_length=100)
+    device_model: str = Field(default="", max_length=200)
+    kind: str = Field(default="", max_length=80)
+    protocol: Literal["", "ONVIF", "RTSP", "OSDP", "Wiegand", "SIP", "PoE"] = ""
+    mode: Literal["keyword", "hybrid"] = "keyword"
+    generate: bool = False
+    top_k: int = Field(default=6, ge=1, le=12)
+    text_source: Literal["raw", "cleaned"] = "raw"
+
+
+def keyword_pages(db, question, select, scope, args, limit):
+    # Retain the original keyword ranking as a reproducible baseline.
+    stopwords = set("the and does this that with have has can for what which support supports how its are not".split())
+    words = re.findall(r'[A-Za-z0-9][A-Za-z0-9_.-]{1,}', question)
+    terms = list(dict.fromkeys([question, *[w for w in words if w.lower() not in stopwords]]))[:12]
+    condition = ' OR '.join('instr(lower(p.text),lower(?))>0' for _ in terms)
+    score = '+'.join("""(CASE WHEN instr(' '||lower(d.model)||' ',' '||lower(?)||' ')>0 THEN 100
+        WHEN instr(lower(d.model),lower(?))>0 THEN 10 ELSE 0 END +
+        CASE WHEN instr(lower(p.text),lower(?))>0 THEN 1 ELSE 0 END)""" for _ in terms)
+    sql = f"""SELECT ({score}) AS retrieval_score, {select} WHERE {scope} AND ({condition})
+        ORDER BY retrieval_score DESC,length(p.text) DESC,a.run_id,a.asset_id,p.page LIMIT ?"""
+    rows = db.execute(sql, [*[word for word in terms for _ in range(3)], *args, *terms, limit])
+    return [dict(r) for r in rows], terms
+
+
+def evidence_record(row, query, terms, citation):
+    meta = json.loads(row.pop('metadata_json'))
+    text = row.pop('text')
+    if query is None:
+        lower = text.lower()
+        positions = [lower.find(term.lower()) for term in terms if term.lower() in lower]
+        start = max(0, min(positions, default=0)-160)
+        content = text[start:start+1300]
+    else:
+        start, content = excerpt(text, query)
+    row.update(
+        content=content, start=start, end=start+len(content),
+        page_sha256=hashlib.sha256(text.encode()).hexdigest(),
+        quality_flags=json.loads(row.pop('flags_json')),
+        source_url=meta.get('source_url') or row['source_url'],
+        source_page=meta.get('discovered_on') or row['source_page'],
+        file_url=f"/api/library/documents/{row['run_id']}/{row['asset_id']}/file",
+        citation=citation,
+    )
+    return row
+
+
+def generation_limit(question):
+    """The catalog contains manufacturer documents, not transaction or interoperability records."""
+    if re.search(r'成交价|报价|市场价|售价|多少钱|价格|(?:purchase|current|market|sale) price|how much does .+ cost', question, re.I):
+        return '资料库未收录交易或报价记录，无法据此确认价格。'
+    if (re.search(r'兼容|互通|互联|compatib|interoperab', question, re.I)
+            and re.search(r'保证|任意|所有|无条件|一定|全部|guarantee|unconditional|all (?:versions|firmware|platforms)', question, re.I)):
+        return '共同协议不能证明所有版本或平台均兼容，请核对具体型号、固件和厂商兼容性声明。'
+    return None
 
 
 @router.post('/search')
-def search(body:SearchBody):
-    question=body.question.strip()
-    if not question:raise HTTPException(422,'请输入有效问题或关键词')
-    stopwords={'the','and','does','this','that','with','have','has','can','for','what','which','support','supports','how','its','are','not'}
-    terms=list(dict.fromkeys([question,*[word for word in re.findall(r'[A-Za-z0-9][A-Za-z0-9_.-]{1,}',question) if word.lower() not in stopwords]]))[:12]
-    condition=' OR '.join('instr(lower(p.text),lower(?))>0' for _ in terms)
-    args=list(terms)
-    if body.category:condition='('+condition+') AND d.category=?';args.append(body.category)
-    table='cleaned_pages' if body.text_source=='cleaned' else 'pages'
+def search(body: SearchBody):
+    question = body.question.strip()
+    if not question:
+        raise HTTPException(422, '请输入有效问题或关键词')
+    cleaned = body.text_source == 'cleaned'
+    hybrid = body.mode == 'hybrid'
+    if hybrid and not cleaned:
+        raise HTTPException(422, '混合检索需要选择清洗文本')
+    table = 'cleaned_pages' if cleaned else 'pages'
+    scope, args = where(category=body.category, brand=body.brand, kind=body.kind)
+    if body.device_model:
+        scope += ' AND d.model=?'
+        args.append(body.device_model)
+    join = f"""FROM {table} p JOIN assets a USING(run_id,asset_id)
+               JOIN devices d ON d.run_id=a.run_id AND d.device_id=a.device_id"""
+    details = 'p.flags_json, p.processing_run_id' if cleaned else "'[]' AS flags_json, NULL AS processing_run_id"
+    select = f"""p.page,p.text,a.run_id,a.asset_id,a.title,a.sha256,a.kind,a.source_url,
+                 a.metadata_json,d.brand,d.model,d.category,d.source_page,{details} {join}"""
+    query = None
+    terms = []
     with database() as db:
-        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?",(table,)).fetchone():
-            raise HTTPException(409,'该文本层尚未建立，请先使用原始提取文本')
-        counts=db.execute('SELECT count(DISTINCT run_id||\':\'||asset_id),count(*) FROM '+table).fetchone()
-        # 型号命中优先，其次比较页内命中词数；保留确定性顺序，不声称为语义检索。
-        score='+'.join("(CASE WHEN instr(' '||lower(d.model)||' ',' '||lower(?)||' ')>0 THEN 100 WHEN instr(lower(d.model),lower(?))>0 THEN 10 ELSE 0 END + CASE WHEN instr(lower(p.text),lower(?))>0 THEN 1 ELSE 0 END)" for _ in terms)
-        score_args=[item for term in terms for item in (term,term,term)]
-        rows=db.execute("""SELECT p.page,p.text,a.run_id,a.asset_id,a.title,a.sha256,
-            a.metadata_json,d.brand,d.model,d.category, """+("p.flags_json" if body.text_source=="cleaned" else "'[]'")+""" AS flags_json, ("""+score+""") AS retrieval_score FROM """+table+""" p
-            JOIN assets a USING(run_id,asset_id) JOIN devices d ON d.run_id=a.run_id AND d.device_id=a.device_id
-            WHERE a.status='downloaded' AND ("""+condition+') ORDER BY retrieval_score DESC,length(p.text) DESC,a.run_id,a.asset_id,p.page LIMIT ?',[*score_args,*args,body.top_k*5]).fetchall()
-    results=[]
-    for row in rows:
-        r=dict(row);meta=json.loads(r.pop('metadata_json'));text=r.pop('text');r['quality_flags']=json.loads(r.pop('flags_json'))
-        positions=[text.lower().find(term.lower()) for term in terms if term.lower() in text.lower()]
-        start=max(0,min(positions,default=0)-160)
-        r.update(content=text[start:start+1300],source_url=meta.get('source_url'),source_page=meta.get('discovered_on'),
-                 file_url=f"/api/library/documents/{r['run_id']}/{r['asset_id']}/file",citation=f'S{len(results)+1}')
-        results.append(r)
-        if len(results)>=body.top_k:break
-    answer=None;warnings=[]
-    if body.generate:
-        if not results:answer='现有提取文本中没有找到对应证据，无法据此回答。'
+        if not db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name=?", (table,)).fetchone():
+            raise HTTPException(409, '该文本层尚未建立，请先使用原始提取文本')
+        if body.protocol:
+            pattern = re.compile(r"(?<![a-z0-9])" + re.escape(body.protocol) + r"(?![a-z0-9])", re.I)
+            db.create_function('mentions', 1, lambda text: bool(pattern.search(text)), deterministic=True)
+            scope += ' AND mentions(p.text)'
+        if hybrid:
+            index = attach_index(db, settings().library_database)
+            if not index:
+                raise HTTPException(409, '清洗文本索引缺失或与资料库不匹配，请切换关键词检索或重建索引')
+            scope += ' AND p.rowid IN (SELECT page_id FROM sparse.indexed_pages)'
+            ranking, query, trace = ranked_pages(db, question, scope, args, body.top_k)
+            trace['index'] = index
+            rows = []
+            for pk, score, cosine in ranking:
+                row = db.execute(f"SELECT {select} WHERE p.rowid=?", (pk,)).fetchone()
+                rows.append(dict(row, retrieval_score=score, cosine=cosine))
         else:
-            answer=Providers(settings()).answer(question,json.dumps(results,ensure_ascii=False))
-            cited=set(re.findall(r'\[(S\d+)\]',answer))
-            if not cited or not cited<={r['citation'] for r in results}:
-                answer=None;warnings.append('模型引用缺失或包含无效编号，回答已隐藏。请检查原文证据。')
-    return dict(evidence=results,answer=answer,warnings=warnings,mode='keyword',indexed_documents=counts[0],indexed_pages=counts[1],
-                text_source=body.text_source,note='关键词检索。清洗仅规范格式，内容、表格和质量标记仍需核对原始 PDF；未进行切分或向量化。')
+            rows, terms = keyword_pages(db, question, select, scope, args, body.top_k)
+            trace = {'query_terms': terms}
+        counts = db.execute(f"""SELECT count(*),coalesce(sum(n),0) FROM
+            (SELECT count(*) AS n {join} WHERE {scope} GROUP BY a.run_id,a.asset_id)""", args).fetchone()
+    results = [evidence_record(row, query, terms, f'S{i}') for i, row in enumerate(rows, 1)]
+    answer = None
+    warnings = []
+    limit = generation_limit(question)
+    if limit:
+        warnings.append(limit)
+    if body.generate and not limit:
+        if not results:
+            answer = '现有提取文本中没有找到对应证据，无法据此回答。'
+        else:
+            answer = Providers(settings()).answer(question, json.dumps(results, ensure_ascii=False))
+            cited = set(re.findall(r'\[(S\d+)\]', answer))
+            if not cited or not cited <= {r['citation'] for r in results}:
+                answer = None
+                warnings.append('模型引用缺失或包含无效编号，回答已隐藏。请检查原文证据。')
+    trace['filters'] = body.model_dump(include={'category', 'brand', 'device_model', 'kind', 'protocol', 'top_k'})
+    if trace.get('unknown_models'):
+        warnings.append('资料目录中未找到完整型号 ' + '、'.join(trace['unknown_models']) + '，请核对型号或切换关键词检索。')
+    return dict(evidence=results, answer=answer, warnings=warnings, mode=body.mode, generation_blocked=bool(limit),
+                indexed_documents=counts[0], indexed_pages=counts[1], retrieval=trace,
+                text_source=body.text_source, note='页内偏移按 Unicode 字符计，左闭右开。内容与表格请对照原始 PDF 核验。')
 
 
 @router.get('/connections')
 def connections():
     cfg=settings()
+    with database() as db:
+        index=attach_index(db,cfg.library_database)
     return dict(library='connected',chat_configured=bool(cfg.chat_api_key),chat_model=cfg.chat_model,
                 embedding_configured=cfg.embedding_model!='replace-with-your-embedding-model',
-                vector_status='not_indexed',authentication_enabled=bool(cfg.api_key),deepseek_byok=True,
-                note='配置状态不代表 API 连通性。当前页面检索使用 SQLite 关键词查询；PostgreSQL 向量问答仍由 /query 接口提供。')
+                vector_status='sparse_ready' if index else 'not_indexed',authentication_enabled=bool(cfg.api_key),deepseek_byok=True,
+                note='本地 TF-IDF 索引独立于 /query 使用的 PostgreSQL 和嵌入模型。')
 
 
 @router.get('/attention')
@@ -219,6 +304,14 @@ def processing():
             return dict(latest=None,examples=[])
         latest=db.execute('SELECT * FROM processing_runs ORDER BY completed_at DESC LIMIT 1').fetchone()
         if not latest:return dict(latest=None,examples=[])
+        excluded = []
+        if attach_index(db, settings().library_database):
+            excluded = [dict(r) for r in db.execute("""
+                SELECT p.run_id,p.asset_id,p.page,d.model,d.category FROM cleaned_pages p
+                JOIN downloaded_pdfs d USING(run_id,asset_id)
+                WHERE p.rowid NOT IN (SELECT page_id FROM sparse.indexed_pages)
+                ORDER BY d.category,d.model,p.run_id,p.asset_id,p.page
+            """)]
         rows=db.execute("""SELECT c.run_id,c.asset_id,c.page,c.flags_json,substr(c.text,1,200) AS snippet,
             d.model,d.category FROM cleaned_pages c JOIN assets a USING(run_id,asset_id)
             JOIN devices d ON a.run_id=d.run_id AND a.device_id=d.device_id
@@ -233,7 +326,7 @@ def processing():
                 examples.append(item);seen.add(key);added+=1
                 if added>=3:break
     item=dict(latest);item['summary']=json.loads(item.pop('summary_json'));item['rules']=json.loads(item.pop('rules_json'))
-    return dict(latest=item,examples=examples)
+    return dict(latest=item,examples=examples,excluded_pages=excluded)
 
 
 @router.get('/processing/quality.csv')

@@ -9,7 +9,7 @@
 - 构建镜像时恢复快照；已有不同数据库时拒绝覆盖。重启不依赖临时磁盘的历史写入。
 - Docker 镜像不包含原始 PDF。缺少本地 PDF 时，仅在 REMOTE_PDF_ENABLED=true 的部署中按登记的官方 URL 读取。限制 HTTPS 厂商域名、逐跳重定向、大小与时间，检查 PDF 签名和采集时 SHA-256。官方文件变化时明确报错，不混入新版本。
 - 原件最多 48 MiB 进程内缓存，重启后可丢弃；不写入 raw/，不改变原件或清单。
-- 部署入口只注册资料查询接口，不暴露 /documents、/compatibility 等写入接口。旧 /search 路由的服务器公共模型生成继续关闭，CHAT_API_KEY 留空。新 /ask 仅接受用户自己的会话 Key，固定调用官方 DeepSeek；限流和调用范围见 deepseek-api.md。PostgreSQL、切分和向量化尚未接入。
+- 部署入口只注册资料查询接口，不暴露 /documents、/compatibility 等写入接口。旧 /search 路由的服务器公共模型生成继续关闭，CHAT_API_KEY 留空。新 /ask 仅接受用户自己的会话 Key，固定调用官方 DeepSeek；限流和调用范围见 deepseek-api.md。构建镜像时运行 `pipelines.retrieval`，由只读快照生成独立的 TF-IDF 页索引。无需外部嵌入服务。PostgreSQL 稠密向量原型与候选切分保持独立。
 
 ## 在 Render 开通
 
@@ -26,6 +26,8 @@
 ```bash
 npm --prefix frontend ci
 npm --prefix frontend run build
+uv run python -m pipelines.deployment.snapshot restore
+uv run python -m pipelines.retrieval
 REMOTE_PDF_ENABLED=true uv run uvicorn security_rag.deployed_app:create_app --factory --host 127.0.0.1 --port 8010
 # 完整容器验证（需要 Docker Hub/GHCR 网络可用）
 docker build -t sentinel-security-rag:render .
@@ -47,6 +49,6 @@ docker run --rm -p 10000:10000 sentinel-security-rag:render
 
 ## DeepSeek 接入更新
 
-设置页支持用户自己的会话 Key，/ask 启用有引用的回答；后端仍不提供写入数据库管理接口，未开放向量查询。服务不需要配置或公布公共 DeepSeek Key。
+设置页支持用户自己的会话 Key，/ask 启用有引用的回答；后端仍不提供写入数据库管理接口，未开放 PostgreSQL 稠密向量查询。服务不需要配置或公布公共 DeepSeek Key。
 
 DeepSeek 版本已于 2026-10-29 部署成功：提交 cdfc51c2def659f97c86090a1954153c3c346bd0，部署 dep-dbhv6hoae00c739uhm1g。线上健康检查 200，/ask 和 /deepseek/check 无 Key 返回 401，无证据请求确认跳过生成。真实付费生成尚待用户在页面输入有效 Key 后验收，详见 reports/development/deepseek_20261029/verification.json。

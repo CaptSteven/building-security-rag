@@ -1,8 +1,6 @@
 # 楼宇安保设备 RAG 知识库
 
-当前阶段：官方资料小样本采集与整理。最新结果见 [本地资料库](../reports/datasets/security_sample_20261027T070841Z/README.md)。
-
-已下载 9 份真实官方 PDF，覆盖四类设备，共 145 页；2 条视频因登录/人机验证未下载，另 1 份手册需手工获取，见资料库中的 MANUAL_ACTIONS.md。原件、来源快照、哈希、日志和 SQLite 目录已保存在本地。文本仅按页提取，尚未清洗、切分或向量化。
+当前 `/api/library` 从只读 SQLite 总库检索 110 份资料。页级混合检索使用独立的 TF-IDF 索引，覆盖 104 份资料的 1,848 页。详见[本地启动与查询](../docs/frontend-backend.md)和[检索评测](../reports/evaluation/retrieval_tfidf_v2/README.md)。
 
 早期后端原型见下方。`backend/examples/demo-camera.json` 仍是虚构测试数据，不计入真实资料库。历史分步流程见 [数据处理流程](../docs/history/data-pipeline-20261021.md)。
 

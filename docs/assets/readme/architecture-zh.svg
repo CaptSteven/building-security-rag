@@ -12,8 +12,8 @@
 <rect x="394" y="123" width="326" height="135" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="414" y="146" width="5" height="25" rx="2" fill="#3659d9"/>
 <text x="432" y="167" font-size="23" fill="#3659d9" font-weight="700">证据检索</text>
-<text x="416" y="202" font-size="19" fill="#576881" font-weight="400">查询原始文本或清洗文本</text>
-<text x="416" y="231" font-size="19" fill="#576881" font-weight="400">完整型号优先的关键词排序</text>
+<text x="416" y="202" font-size="19" fill="#576881" font-weight="400">原文关键词或混合检索</text>
+<text x="416" y="231" font-size="19" fill="#576881" font-weight="400">设备筛选 + 稀疏向量排序</text>
 <rect x="744" y="123" width="326" height="135" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="764" y="146" width="5" height="25" rx="2" fill="#3659d9"/>
 <text x="782" y="167" font-size="23" fill="#3659d9" font-weight="700">DeepSeek 问答</text>
@@ -41,7 +41,7 @@
 <rect x="974" y="357" width="5" height="25" rx="2" fill="#3659d9"/>
 <text x="992" y="378" font-size="23" fill="#3659d9" font-weight="700">SQLite  ·  当前数据底座</text>
 <text x="976" y="413" font-size="19" fill="#576881" font-weight="400">资料目录 + 原始 / 清洗页文本</text>
-<text x="976" y="442" font-size="19" fill="#576881" font-weight="400">构建时恢复可校验的只读快照</text>
+<text x="976" y="442" font-size="19" fill="#576881" font-weight="400">TF-IDF 页级索引 · 1,848 页</text>
 <rect x="954" y="487" width="442" height="123" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="974" y="510" width="5" height="25" rx="2" fill="#3659d9"/>
 <text x="992" y="531" font-size="23" fill="#3659d9" font-weight="700">DeepSeek  ·  官方 API</text>
@@ -66,10 +66,10 @@
 <rect x="976" y="686" width="420" height="144" rx="16" fill="#fff8eb" stroke="#d8ad6d" stroke-width="2" stroke-dasharray="8 6"/>
 <rect x="996" y="709" width="5" height="25" rx="2" fill="#a76315"/>
 <text x="1014" y="730" font-size="23" fill="#a76315" font-weight="700">PostgreSQL + pgvector</text>
-<text x="998" y="765" font-size="19" fill="#576881" font-weight="400">关系表 + 向量检索原型</text>
-<text x="998" y="794" font-size="19" fill="#576881" font-weight="400">正式入库与联合检索待完成</text>
+<text x="998" y="765" font-size="19" fill="#576881" font-weight="400">关系表 + 稠密向量原型</text>
+<text x="998" y="794" font-size="19" fill="#576881" font-weight="400">人工核验后发布片段索引</text>
 <path d="M 464 760 L 510 760" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
 <rect x="44" y="870" width="1352" height="113" rx="16" fill="#eaf0ff"/>
-<text x="66" y="909" font-size="21" fill="#3659d9" font-weight="700">已实现  ·  资料浏览 / 关键词检索 / 会话 Key 问答 / 来源追溯</text>
-<text x="66" y="948" font-size="20" fill="#a76315" font-weight="400">虚线 = 开发中  ·  正式人工核验 / 候选片段发布 / 向量与关系联合检索</text>
+<text x="66" y="909" font-size="21" fill="#3659d9" font-weight="700">已实现  ·  资料浏览 / 关键词和混合检索 / DeepSeek 问答 / 来源追溯</text>
+<text x="66" y="948" font-size="20" fill="#a76315" font-weight="400">虚线 = 开发中  ·  人工核验 / 候选片段发布 / 稠密向量语义检索</text>
 </svg>

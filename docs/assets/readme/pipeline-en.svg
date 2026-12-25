@@ -39,26 +39,26 @@
 <rect x="530" y="413" width="5" height="25" rx="2" fill="#3659d9"/>
 <text x="548" y="434" font-size="23" fill="#3659d9" font-weight="700">Evaluation &amp; inspection</text>
 <text x="532" y="469" font-size="19" fill="#576881" font-weight="400">50 draft cases; 36 with evidence</text>
-<text x="532" y="498" font-size="19" fill="#576881" font-weight="400">Page Hit@5: 31/36; span hit: 29/36</text>
-<text x="532" y="527" font-size="19" fill="#576881" font-weight="400">Provisional; human sign-off pending</text>
+<text x="532" y="498" font-size="19" fill="#576881" font-weight="400">Span hits at 5 · 29 → 36 of 36</text>
+<text x="532" y="527" font-size="19" fill="#576881" font-weight="400">Tuning set · independent test due</text>
 <rect x="976" y="390" width="420" height="162" rx="16" fill="#fff8eb" stroke="#d8ad6d" stroke-width="2" stroke-dasharray="8 6"/>
 <rect x="996" y="413" width="5" height="25" rx="2" fill="#a76315"/>
 <text x="1014" y="434" font-size="23" fill="#a76315" font-weight="700">Review → production indexing</text>
 <text x="998" y="469" font-size="19" fill="#576881" font-weight="400">Recover layout &amp; verify facts</text>
 <text x="998" y="498" font-size="19" fill="#576881" font-weight="400">Embeddings + PostgreSQL / pgvector</text>
-<text x="998" y="527" font-size="19" fill="#576881" font-weight="400">Combined retrieval: not live yet</text>
+<text x="998" y="527" font-size="19" fill="#576881" font-weight="400">Dense retrieval pending</text>
 <path d="M 464 470 L 510 470" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
 <path d="M 930 470 L 976 470" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
-<text x="44" y="607" font-size="22" fill="#17243d" font-weight="700">03  CURRENT ONLINE Q&amp;A PATH</text>
+<text x="44" y="607" font-size="22" fill="#17243d" font-weight="700">03  RETRIEVAL AND Q&amp;A</text>
 <rect x="44" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="64" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
-<text x="82" y="682" font-size="23" fill="#3659d9" font-weight="700">Question + user key</text>
+<text x="82" y="682" font-size="23" fill="#3659d9" font-weight="700">Question + filters</text>
 <text x="66" y="717" font-size="19" fill="#576881" font-weight="400">Keep model and version explicit</text>
 <path d="M 370 702 L 394 702" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
 <rect x="394" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="414" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
-<text x="432" y="682" font-size="23" fill="#3659d9" font-weight="700">Keyword retrieval</text>
-<text x="416" y="717" font-size="19" fill="#576881" font-weight="400">Return source pages &amp; snippets</text>
+<text x="432" y="682" font-size="23" fill="#3659d9" font-weight="700">Hybrid search</text>
+<text x="416" y="717" font-size="19" fill="#576881" font-weight="400">SQL filters + TF-IDF ranking</text>
 <path d="M 720 702 L 744 702" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
 <rect x="744" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="764" y="661" width="5" height="25" rx="2" fill="#3659d9"/>

@@ -39,26 +39,26 @@
 <rect x="530" y="413" width="5" height="25" rx="2" fill="#3659d9"/>
 <text x="548" y="434" font-size="23" fill="#3659d9" font-weight="700">评测与原件抽查</text>
 <text x="532" y="469" font-size="19" fill="#576881" font-weight="400">50 道题草案，36 道带原文证据</text>
-<text x="532" y="498" font-size="19" fill="#576881" font-weight="400">页命中 31/36；证据覆盖 29/36</text>
-<text x="532" y="527" font-size="19" fill="#576881" font-weight="400">开发基线；正式人工签核待完成</text>
+<text x="532" y="498" font-size="19" fill="#576881" font-weight="400">前五条含引文 29 → 36 题</text>
+<text x="532" y="527" font-size="19" fill="#576881" font-weight="400">调优用题，待独立验证</text>
 <rect x="976" y="390" width="420" height="162" rx="16" fill="#fff8eb" stroke="#d8ad6d" stroke-width="2" stroke-dasharray="8 6"/>
 <rect x="996" y="413" width="5" height="25" rx="2" fill="#a76315"/>
 <text x="1014" y="434" font-size="23" fill="#a76315" font-weight="700">审核 → 正式入库</text>
 <text x="998" y="469" font-size="19" fill="#576881" font-weight="400">恢复布局，核对参数与适用条件</text>
 <text x="998" y="498" font-size="19" fill="#576881" font-weight="400">向量化 + PostgreSQL / pgvector</text>
-<text x="998" y="527" font-size="19" fill="#576881" font-weight="400">向量与关系联合检索尚未上线</text>
+<text x="998" y="527" font-size="19" fill="#576881" font-weight="400">稠密向量检索尚未上线</text>
 <path d="M 464 470 L 510 470" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
 <path d="M 930 470 L 976 470" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" stroke-dasharray="7 6"/>
-<text x="44" y="607" font-size="22" fill="#17243d" font-weight="700">03  当前在线问答路径</text>
+<text x="44" y="607" font-size="22" fill="#17243d" font-weight="700">03  检索与问答路径</text>
 <rect x="44" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="64" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
-<text x="82" y="682" font-size="23" fill="#3659d9" font-weight="700">问题 + 用户 Key</text>
+<text x="82" y="682" font-size="23" fill="#3659d9" font-weight="700">问题 + 筛选条件</text>
 <text x="66" y="717" font-size="19" fill="#576881" font-weight="400">保留型号、版本和问题条件</text>
 <path d="M 370 702 L 394 702" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
 <rect x="394" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="414" y="661" width="5" height="25" rx="2" fill="#3659d9"/>
-<text x="432" y="682" font-size="23" fill="#3659d9" font-weight="700">关键词召回</text>
-<text x="416" y="717" font-size="19" fill="#576881" font-weight="400">返回文档、页码与证据片段</text>
+<text x="432" y="682" font-size="23" fill="#3659d9" font-weight="700">混合检索</text>
+<text x="416" y="717" font-size="19" fill="#576881" font-weight="400">关系筛选 + TF-IDF 页级排序</text>
 <path d="M 720 702 L 744 702" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
 <rect x="744" y="638" width="326" height="124" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="764" y="661" width="5" height="25" rx="2" fill="#3659d9"/>

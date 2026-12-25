@@ -114,7 +114,10 @@ def ask(body: AskBody, response: Response, x_deepseek_key: str | None = Header(d
     trace = {'request_id':str(uuid4()),'provider':'DeepSeek','model':body.model,
              'status':'no_evidence','usage':{},'cited_sources':[], 'error_code':None}
     result['generation'] = trace
-    if result['evidence']:
+    if result.get('generation_blocked'):
+        trace['status'] = 'insufficient_evidence'
+        result['warnings'].append('已跳过 DeepSeek 调用，未产生本次生成费用。')
+    elif result['evidence']:
         evidence = [{k:r[k] for k in ('citation','brand','model','title','page','content','sha256','quality_flags')}
                     for r in result['evidence']]
         try:

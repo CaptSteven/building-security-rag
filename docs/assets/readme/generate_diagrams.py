@@ -38,13 +38,13 @@ def architecture(en=False):
     a=start(1440,1030)
     text(a,44,57,'SENTINEL  /  FUNCTIONS & ARCHITECTURE' if en else 'SENTINEL  /  功能与技术架构',32,INK,True)
     text(a,44,91,'Official device documents → traceable evidence → cited answers' if en else '从官方设备文档，到可追溯证据，再到带引用的回答',21)
-    data=[('Browse documents',['Category / brand / model','PDF preview & page navigation']),('Find evidence',['Raw or cleaned page text','Model-aware keyword ranking']),('Ask DeepSeek',['Bring your own API key','Citations & error handling']),('Trace & export',['Sources / hashes / page offsets','Catalog & Q&A record export'])] if en else [
-        ('资料浏览',['按类别、品牌、型号筛选','PDF 预览与页码定位']),('证据检索',['查询原始文本或清洗文本','完整型号优先的关键词排序']),('DeepSeek 问答',['使用自己的会话 API Key','引用校验与失败提示']),('追溯与导出',['来源、哈希、页码与偏移','资料清单与问答记录导出'])]
+    data=[('Browse documents',['Category / brand / model','PDF preview & page navigation']),('Find evidence',['Keyword or hybrid search','Filters + sparse page vectors']),('Ask DeepSeek',['Bring your own API key','Citations & error handling']),('Trace & export',['Sources / hashes / page offsets','Catalog & Q&A record export'])] if en else [
+        ('资料浏览',['按类别、品牌、型号筛选','PDF 预览与页码定位']),('证据检索',['原文关键词或混合检索','设备筛选 + 稀疏向量排序']),('DeepSeek 问答',['使用自己的会话 API Key','引用校验与失败提示']),('追溯与导出',['来源、哈希、页码与偏移','资料清单与问答记录导出'])]
     for i,(title,lines) in enumerate(data):box(a,44+i*350,123,326,135,title,lines)
     text(a,44,303,'01  ONLINE APPLICATION' if en else '01  在线应用如何协作',22,INK,True)
     box(a,44,334,380,182,'frontend/', ['React + TypeScript + Vite','PDF.js  ·  browser-side PDF rendering' if en else 'PDF.js  ·  浏览器内渲染原件','Session key stays in page memory' if en else '会话 Key 仅留在当前页面内存'])
     box(a,494,334,386,182,'backend/', ['Python + FastAPI + Uvicorn','Search / ask / PDF / export APIs' if en else '检索 / 问答 / 原件 / 导出 API','httpx  ·  official API requests' if en else 'httpx  ·  请求官方 API'])
-    box(a,954,334,442,123,'SQLite  ·  CURRENT' if en else 'SQLite  ·  当前数据底座', ['Catalog + raw/cleaned page text' if en else '资料目录 + 原始 / 清洗页文本','Verified snapshot restored at build' if en else '构建时恢复可校验的只读快照'])
+    box(a,954,334,442,123,'SQLite  ·  CURRENT' if en else 'SQLite  ·  当前数据底座', ['Catalog + raw/cleaned page text' if en else '资料目录 + 原始 / 清洗页文本','TF-IDF index · 1,848 pages' if en else 'TF-IDF 页级索引 · 1,848 页'])
     box(a,954,487,442,123,'DeepSeek  ·  OFFICIAL API' if en else 'DeepSeek  ·  官方 API', ['Question + retrieved evidence + user key' if en else '问题 + 检索证据 + 用户自己的 Key','Validated citations → answer + trace ID' if en else '校验引用 → 回答 + 调用编号'])
     arrow(a,'M 424 410 L 494 410');arrow(a,'M 880 384 L 954 384');arrow(a,'M 880 474 L 920 474 L 920 548 L 954 548')
     text(a,442,389,'HTTP',15,BLUE)
@@ -52,11 +52,11 @@ def architecture(en=False):
     text(a,44,655,'02  REPOSITORY & DELIVERY' if en else '02  仓库如何组织和交付',22,INK,True)
     box(a,44,686,420,144,'pipelines/ + data/', ['Collection → extraction → cleaning' if en else '采集 → 提取 → 保守清洗','pypdf / versioned rules / SHA-256'])
     box(a,510,686,420,144,'GitHub → Docker → Render', ['Node build + Python API image' if en else 'Node 构建前端 + Python API 镜像','Read-only demo + health checks' if en else '只读展示 + 健康检查'])
-    box(a,976,686,420,144,'PostgreSQL + pgvector', ['Relational + vector prototype' if en else '关系表 + 向量检索原型','Production integration pending' if en else '正式入库与联合检索待完成'],AMBER,True)
+    box(a,976,686,420,144,'PostgreSQL + pgvector', ['Relational + dense vectors' if en else '关系表 + 稠密向量原型','Production integration pending' if en else '人工核验后发布片段索引'],AMBER,True)
     arrow(a,'M 464 760 L 510 760')
     a.append('<rect x="44" y="870" width="1352" height="113" rx="16" fill="#eaf0ff"/>')
-    text(a,66,909,'IMPLEMENTED  ·  browse / keyword search / session-key DeepSeek / traceability' if en else '已实现  ·  资料浏览 / 关键词检索 / 会话 Key 问答 / 来源追溯',21,BLUE,True)
-    text(a,66,948,'DASHED = IN DEVELOPMENT  ·  formal review / production chunk index / vector + relational retrieval' if en else '虚线 = 开发中  ·  正式人工核验 / 候选片段发布 / 向量与关系联合检索',20,AMBER)
+    text(a,66,909,'IMPLEMENTED  ·  browse / keyword + hybrid search / DeepSeek / source tracing' if en else '已实现  ·  资料浏览 / 关键词和混合检索 / DeepSeek 问答 / 来源追溯',21,BLUE,True)
+    text(a,66,948,'DASHED = IN DEVELOPMENT  ·  human review / chunk publication / dense vector retrieval' if en else '虚线 = 开发中  ·  人工核验 / 候选片段发布 / 稠密向量语义检索',20,AMBER)
     save('architecture-en.svg' if en else 'architecture-zh.svg',a)
 
 
@@ -72,12 +72,12 @@ def pipeline(en=False):
         if i<3:arrow(a,f'M {370+i*350} 240 L {394+i*350} 240')
     text(a,44,359,'02  DEVELOPMENT PILOT  ·  SEPARATE FROM THE LIVE INDEX' if en else '02  开发试验：独立于线上索引',22,INK,True)
     box(a,44,390,420,162,'Candidate chunking' if en else '候选切分', ['12 documents · 39 pages · 40 chunks' if en else '12 份资料 · 39 页 · 40 个候选','Page + offsets + hashes preserved' if en else '保留来源页码、字符偏移与哈希','Complex layouts kept for review' if en else '复杂表格和碎行保留整页待核验'])
-    box(a,510,390,420,162,'Evaluation & inspection' if en else '评测与原件抽查', ['50 draft cases; 36 with evidence' if en else '50 道题草案，36 道带原文证据','Page Hit@5: 31/36; span hit: 29/36' if en else '页命中 31/36；证据覆盖 29/36','Provisional; human sign-off pending' if en else '开发基线；正式人工签核待完成'])
-    box(a,976,390,420,162,'Review → production indexing' if en else '审核 → 正式入库', ['Recover layout & verify facts' if en else '恢复布局，核对参数与适用条件','Embeddings + PostgreSQL / pgvector' if en else '向量化 + PostgreSQL / pgvector','Combined retrieval: not live yet' if en else '向量与关系联合检索尚未上线'],AMBER,True)
+    box(a,510,390,420,162,'Evaluation & inspection' if en else '评测与原件抽查', ['50 draft cases; 36 with evidence' if en else '50 道题草案，36 道带原文证据','Span hits at 5 · 29 → 36 of 36' if en else '前五条含引文 29 → 36 题','Tuning set · independent test due' if en else '调优用题，待独立验证'])
+    box(a,976,390,420,162,'Review → production indexing' if en else '审核 → 正式入库', ['Recover layout & verify facts' if en else '恢复布局，核对参数与适用条件','Embeddings + PostgreSQL / pgvector' if en else '向量化 + PostgreSQL / pgvector','Dense retrieval pending' if en else '稠密向量检索尚未上线'],AMBER,True)
     arrow(a,'M 464 470 L 510 470');arrow(a,'M 930 470 L 976 470',True)
-    text(a,44,607,'03  CURRENT ONLINE Q&A PATH' if en else '03  当前在线问答路径',22,INK,True)
-    stages=[('Question + user key',['Keep model and version explicit']),('Keyword retrieval',['Return source pages & snippets']),('Evidence gate',['No evidence → skip model call']),('DeepSeek answer',['Validate citations; export trace'])] if en else [
-        ('问题 + 用户 Key',['保留型号、版本和问题条件']),('关键词召回',['返回文档、页码与证据片段']),('证据与调用检查',['没有证据 → 跳过模型调用']),('DeepSeek 生成',['引用校验，返回可导出记录'])]
+    text(a,44,607,'03  RETRIEVAL AND Q&A' if en else '03  检索与问答路径',22,INK,True)
+    stages=[('Question + filters',['Keep model and version explicit']),('Hybrid search',['SQL filters + TF-IDF ranking']),('Evidence gate',['No evidence → skip model call']),('DeepSeek answer',['Validate citations; export trace'])] if en else [
+        ('问题 + 筛选条件',['保留型号、版本和问题条件']),('混合检索',['关系筛选 + TF-IDF 页级排序']),('证据与调用检查',['没有证据 → 跳过模型调用']),('DeepSeek 生成',['引用校验，返回可导出记录'])]
     for i,(title,lines) in enumerate(stages):
         box(a,44+i*350,638,326,124,title,lines)
         if i<3:arrow(a,f'M {370+i*350} 702 L {394+i*350} 702')

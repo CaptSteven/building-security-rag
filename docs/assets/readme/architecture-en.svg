@@ -12,8 +12,8 @@
 <rect x="394" y="123" width="326" height="135" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="414" y="146" width="5" height="25" rx="2" fill="#3659d9"/>
 <text x="432" y="167" font-size="23" fill="#3659d9" font-weight="700">Find evidence</text>
-<text x="416" y="202" font-size="19" fill="#576881" font-weight="400">Raw or cleaned page text</text>
-<text x="416" y="231" font-size="19" fill="#576881" font-weight="400">Model-aware keyword ranking</text>
+<text x="416" y="202" font-size="19" fill="#576881" font-weight="400">Keyword or hybrid search</text>
+<text x="416" y="231" font-size="19" fill="#576881" font-weight="400">Filters + sparse page vectors</text>
 <rect x="744" y="123" width="326" height="135" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="764" y="146" width="5" height="25" rx="2" fill="#3659d9"/>
 <text x="782" y="167" font-size="23" fill="#3659d9" font-weight="700">Ask DeepSeek</text>
@@ -41,7 +41,7 @@
 <rect x="974" y="357" width="5" height="25" rx="2" fill="#3659d9"/>
 <text x="992" y="378" font-size="23" fill="#3659d9" font-weight="700">SQLite  ·  CURRENT</text>
 <text x="976" y="413" font-size="19" fill="#576881" font-weight="400">Catalog + raw/cleaned page text</text>
-<text x="976" y="442" font-size="19" fill="#576881" font-weight="400">Verified snapshot restored at build</text>
+<text x="976" y="442" font-size="19" fill="#576881" font-weight="400">TF-IDF index · 1,848 pages</text>
 <rect x="954" y="487" width="442" height="123" rx="16" fill="#fff" stroke="#d9e2f2" stroke-width="2" />
 <rect x="974" y="510" width="5" height="25" rx="2" fill="#3659d9"/>
 <text x="992" y="531" font-size="23" fill="#3659d9" font-weight="700">DeepSeek  ·  OFFICIAL API</text>
@@ -66,10 +66,10 @@
 <rect x="976" y="686" width="420" height="144" rx="16" fill="#fff8eb" stroke="#d8ad6d" stroke-width="2" stroke-dasharray="8 6"/>
 <rect x="996" y="709" width="5" height="25" rx="2" fill="#a76315"/>
 <text x="1014" y="730" font-size="23" fill="#a76315" font-weight="700">PostgreSQL + pgvector</text>
-<text x="998" y="765" font-size="19" fill="#576881" font-weight="400">Relational + vector prototype</text>
+<text x="998" y="765" font-size="19" fill="#576881" font-weight="400">Relational + dense vectors</text>
 <text x="998" y="794" font-size="19" fill="#576881" font-weight="400">Production integration pending</text>
 <path d="M 464 760 L 510 760" fill="none" stroke="#7386ac" stroke-width="3" marker-end="url(#arrow)" />
 <rect x="44" y="870" width="1352" height="113" rx="16" fill="#eaf0ff"/>
-<text x="66" y="909" font-size="21" fill="#3659d9" font-weight="700">IMPLEMENTED  ·  browse / keyword search / session-key DeepSeek / traceability</text>
-<text x="66" y="948" font-size="20" fill="#a76315" font-weight="400">DASHED = IN DEVELOPMENT  ·  formal review / production chunk index / vector + relational retrieval</text>
+<text x="66" y="909" font-size="21" fill="#3659d9" font-weight="700">IMPLEMENTED  ·  browse / keyword + hybrid search / DeepSeek / source tracing</text>
+<text x="66" y="948" font-size="20" fill="#a76315" font-weight="400">DASHED = IN DEVELOPMENT  ·  human review / chunk publication / dense vector retrieval</text>
 </svg>
