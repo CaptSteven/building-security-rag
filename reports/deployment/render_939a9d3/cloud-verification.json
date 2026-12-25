@@ -1,0 +1,291 @@
+{
+  "site": "https://sentinel-security-rag.onrender.com",
+  "commit": "939a9d3b8923d7bd58c152c7bc39e7fb36f584aa",
+  "deployment": "dep-dcnaauvb9u1s73bi20g0",
+  "utc": "2026-12-25T17:19:32.556270+00:00",
+  "index": {
+    "version": "page-tfidf-v2",
+    "library_sha256": "2e24604d48b3818c93ef937110ba4c870774a067c4f7f019a036c84f97c7a2fe",
+    "documents": 104,
+    "pages": 1848,
+    "vocabulary": 17886
+  },
+  "flagged_pages": 564,
+  "checks": [
+    {
+      "question": "ZZ-999X 支持 PoE 吗？",
+      "blocked": true,
+      "warnings": [
+        "当前范围未找到完整型号 ZZ-999X 的对应证据，请核对型号或筛选条件。"
+      ],
+      "matched": []
+    },
+    {
+      "question": "ZZ9999-X 支持 PoE 吗？",
+      "blocked": true,
+      "warnings": [
+        "当前范围未找到完整型号 ZZ9999-X 的对应证据，请核对型号或筛选条件。"
+      ],
+      "matched": []
+    },
+    {
+      "question": "M2025-LE 视场角",
+      "blocked": false,
+      "warnings": [],
+      "matched": [
+        {
+          "asset_id": "B0086",
+          "page": 1,
+          "quality_flags": [
+            "degree_layout_checked"
+          ],
+          "start": 0,
+          "end": 894,
+          "page_sha256": "cb0f5e0a0ea3485b7452c658f3dc66004bc7c2e38ff573ed4eb8886e5883b160"
+        },
+        {
+          "asset_id": "B0086",
+          "page": 2,
+          "quality_flags": [
+            "degree_layout_checked"
+          ],
+          "start": 0,
+          "end": 1300,
+          "page_sha256": "d8d0942c8ccb693fb847d3c5d43e0d245093d9ae4e8f02991a2783005fe8dc69"
+        }
+      ]
+    },
+    {
+      "question": "What is the price of A1210?",
+      "blocked": true,
+      "warnings": [
+        "资料库未收录交易或报价记录，无法据此确认价格。"
+      ],
+      "matched": []
+    },
+    {
+      "question": "A1210 的市场价是多少？",
+      "blocked": true,
+      "warnings": [
+        "资料库未收录交易或报价记录，无法据此确认价格。"
+      ],
+      "matched": [
+        {
+          "asset_id": "A004",
+          "page": 1,
+          "quality_flags": [],
+          "start": 0,
+          "end": 954,
+          "page_sha256": "c4e54229b78a19e3c20cde67f3791069c8493cdf66b94388b82fbed052b4b340"
+        },
+        {
+          "asset_id": "A004",
+          "page": 2,
+          "quality_flags": [],
+          "start": 0,
+          "end": 1300,
+          "page_sha256": "2a93959ae701c23eea816c97c7d16d9d129cf6afc585e430c14f9ba1b6d64f09"
+        },
+        {
+          "asset_id": "A004",
+          "page": 3,
+          "quality_flags": [
+            "possible_fused_words"
+          ],
+          "start": 0,
+          "end": 1300,
+          "page_sha256": "72e04fbd912cbee2cab77fa2d2976a9799e0cdf44dc236af238e79e86d1c3860"
+        },
+        {
+          "asset_id": "A004",
+          "page": 4,
+          "quality_flags": [],
+          "start": 0,
+          "end": 1300,
+          "page_sha256": "efaeef983f9f89026dda803a46acdfdd00c530ad2bd418b456622c91af4b904d"
+        },
+        {
+          "asset_id": "A004",
+          "page": 5,
+          "quality_flags": [
+            "sparse_text_page"
+          ],
+          "start": 0,
+          "end": 18,
+          "page_sha256": "13399bd8afb7dda369742ab94d7e3b6bc9c4b767c2862d05a9030298eeb7bc9e"
+        },
+        {
+          "asset_id": "A004",
+          "page": 6,
+          "quality_flags": [],
+          "start": 0,
+          "end": 1300,
+          "page_sha256": "02e17df52aa524d8f5af002a6a08cded500d11d6d376603af7fd4be60a6b93eb"
+        }
+      ]
+    },
+    {
+      "question": "What is the price of the A1210 door controller?",
+      "blocked": true,
+      "warnings": [
+        "资料库未收录交易或报价记录，无法据此确认价格。"
+      ],
+      "matched": [
+        {
+          "asset_id": "A006",
+          "page": 1,
+          "quality_flags": [],
+          "start": 0,
+          "end": 56,
+          "page_sha256": "6efb3e13bedf1fd8dc37b759b08bccf32ee4d50b75fc69e62c759dfbdcc45dcd"
+        },
+        {
+          "asset_id": "A004",
+          "page": 1,
+          "quality_flags": [],
+          "start": 0,
+          "end": 954,
+          "page_sha256": "c4e54229b78a19e3c20cde67f3791069c8493cdf66b94388b82fbed052b4b340"
+        },
+        {
+          "asset_id": "A005",
+          "page": 1,
+          "quality_flags": [],
+          "start": 0,
+          "end": 389,
+          "page_sha256": "b75a34bbead19d70ea49687248759340b81c353ecd27be2356bab7289a0b65cf"
+        },
+        {
+          "asset_id": "A006",
+          "page": 42,
+          "quality_flags": [
+            "fragmented_short_lines"
+          ],
+          "start": 0,
+          "end": 146,
+          "page_sha256": "e1e0c8f1cd38bce185bddc33bd5d7a0e7949d8128409e94520aec2253b897d04"
+        },
+        {
+          "asset_id": "A005",
+          "page": 8,
+          "quality_flags": [],
+          "start": 0,
+          "end": 1135,
+          "page_sha256": "7f5ddeb184653bb09e9dd03b8fbc7602caa92830cf3f3b1fe0967f21ae4e951c"
+        },
+        {
+          "asset_id": "A005",
+          "page": 10,
+          "quality_flags": [],
+          "start": 0,
+          "end": 1241,
+          "page_sha256": "0924eda81bd3d6e7af6e392d873ba3958660fec9fb657ce702fbdf85c719cb8e"
+        }
+      ]
+    },
+    {
+      "question": "A1601 资料列出哪些 ONVIF Profile？",
+      "blocked": false,
+      "warnings": [],
+      "matched": [
+        {
+          "asset_id": "B0038",
+          "page": 2,
+          "quality_flags": [],
+          "start": 1308,
+          "end": 2608,
+          "page_sha256": "11eaa7b9e82e67fa81c9a05fa372a006c3104df98246ae09b39d071c8b99fccb"
+        },
+        {
+          "asset_id": "B0038",
+          "page": 1,
+          "quality_flags": [],
+          "start": 0,
+          "end": 927,
+          "page_sha256": "2d808cf986450183702699242b669ad9b8c46f72b49648a4cc3c09ff76700961"
+        }
+      ]
+    },
+    {
+      "question": "AP-360B 与 AP-360BR 的供电类型标识有什么区别？",
+      "blocked": false,
+      "warnings": [],
+      "matched": [
+        {
+          "asset_id": "B0003",
+          "page": 1,
+          "quality_flags": [],
+          "start": 0,
+          "end": 235,
+          "page_sha256": "c1509701f3d62a48e93786331e6b5f887f788cccaeedac1252193877ebab3254"
+        },
+        {
+          "asset_id": "B0003",
+          "page": 2,
+          "quality_flags": [],
+          "start": 575,
+          "end": 1875,
+          "page_sha256": "86d12c91e85ea3a7054b37473f005592bab77be77b3f9b4fcb29649087552c1a"
+        }
+      ]
+    }
+  ],
+  "generated": false,
+  "door_pages": [
+    {
+      "page": 1,
+      "first": "A004",
+      "count": 12
+    },
+    {
+      "page": 2,
+      "first": "B0038",
+      "count": 12
+    },
+    {
+      "page": 3,
+      "first": "B0050",
+      "count": 2
+    }
+  ],
+  "exports": [
+    {
+      "path": "documents.csv",
+      "filters": {},
+      "rows": 110,
+      "sha256": "d040958b0f4a5de672b448e3de11ecdcbbc5ec589ad0e50275d0257bdc8d3382"
+    },
+    {
+      "path": "documents.csv",
+      "filters": {
+        "q": "A1210",
+        "category": "门禁",
+        "kind": "datasheet"
+      },
+      "rows": 2,
+      "sha256": "3188a46fdae57c349b333f5dbb7b0abfbcbe1d412e6bd453c9e0e7c8be60d242"
+    },
+    {
+      "path": "processing/quality.csv",
+      "filters": {},
+      "rows": 564,
+      "sha256": "57739f7f4b044d7c8eac6a35298ddf0f6642471f2239ad35a4673516aaa14ffd"
+    }
+  ],
+  "browser": {
+    "source": "Computer Use",
+    "door_pages": [
+      "1–12",
+      "13–24",
+      "25–26"
+    ],
+    "loading_keeps_previous_range_and_rows": true,
+    "loading_disables_navigation": true,
+    "filter_button": "导出筛选结果（2 份）",
+    "filtered_ids": [
+      "A004",
+      "B0034"
+    ],
+    "filtered_csv_matches_local_download": true
+  }
+}

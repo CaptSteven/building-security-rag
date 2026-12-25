@@ -58,3 +58,11 @@ DeepSeek 版本已于 2026-10-29 部署成功：提交 cdfc51c2def659f97c86090a1
 Render 免费服务已部署 [5975cdd](https://github.com/CaptSteven/building-security-rag/commit/5975cdd77fca2e4019ae73ece602cfd08084d227)。构建阶段从资料快照生成 104 份资料、1,848 页的 TF-IDF 索引。健康检查返回 200。
 
 公网实测 A1601 的 ONVIF 问题，第一条证据含 Profile C 和 Profile A，原件跳到第 2 页。另对照了带筛选的门禁问题、摄像机视场角问题和价格问题。三次请求的来源编号、页码、字符区间及哈希均与本地一致。未发起付费生成。详见[部署和验证记录](../reports/deployment/render_5975cdd/cloud-verification.json)。
+
+## 2026-12-25 检索、度数断行和资料库交互修复
+
+Render 已部署 [939a9d3](https://github.com/CaptSteven/building-security-rag/commit/939a9d3b8923d7bd58c152c7bc39e7fb36f584aa)。公网资料库哈希与本地部署快照一致。8 个问题复测了未收录型号、询价、视场角、门禁协议和系列型号，每条返回的证据均核对页哈希与字符区间。
+
+在公网浏览器中连续翻页，加载期间显示的数据范围仍与旧列表一致，前后翻页按钮暂时禁用。门禁参数表筛选 A1210 后显示 2 份，线上 CSV 与本地浏览器实际下载文件的哈希一致。全量清单 110 份，核验清单 564 页。未调用付费生成。
+
+[线上复测数据](../reports/deployment/render_939a9d3/cloud-verification.json) · [本地回归记录](../reports/ui/repair_20261225/README.md) · [清洗明细](../reports/processing/cleaning_20261225T171130Z/degree-review.json)
