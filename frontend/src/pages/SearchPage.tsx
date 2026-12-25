@@ -23,6 +23,7 @@ function EvidenceCard({entry, open}:{entry:Evidence; open:(e:Evidence)=>void}) {
       <span className="tag">第 {entry.page} 页</span>
       {flags && <span className="status amber" title={flags}>需核验</span>}
     </div>
+    {entry.quality_flags?.includes('degree_layout_checked') && <p className="small muted">已按 PDF 版面合并度数断行，请核对原件。</p>}
     <p className="evidence-text">{entry.content}</p>
     <details className="source-trace">
       <summary>查看来源与定位信息</summary>

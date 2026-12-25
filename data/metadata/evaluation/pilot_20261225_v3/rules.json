@@ -1,0 +1,8 @@
+{
+  "version": "page-line-candidate-v1",
+  "soft_max_chars": 1200,
+  "overlap_chars": 0,
+  "page_boundary": "never_cross",
+  "table_policy": "preserve_entire_page_candidate",
+  "offset_unit": "Unicode character, end-exclusive"
+}

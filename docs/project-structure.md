@@ -22,4 +22,4 @@
 
 ## 当前清洗产物
 
-全库清洗批次 cleaning_20261027T084605Z 已生成 1,888 页独立清洗文本与行级映射。输入、规则、哈希与发布记录位于 data/metadata/processing/；核验清单位于 reports/processing/；发布前备份位于 logs/processing/。上述迁移证据是历史时点，不代表当前提取覆盖率。
+全库清洗批次 cleaning_20261225T171130Z 已生成 1,888 页独立清洗文本与行级映射。输入、规则、哈希与发布记录位于 data/metadata/processing/；核验清单位于 reports/processing/；发布前备份位于 logs/processing/。上述迁移证据是历史时点，不代表当前提取覆盖率。

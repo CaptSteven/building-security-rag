@@ -1422,7 +1422,7 @@
     "retrieved_at": "2026-10-27T07:49:51.668024+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 0
+    "quality_flagged_pages": 1
   },
   {
     "run_id": "bulk_pdf_20261027T074245Z",
@@ -1555,7 +1555,7 @@
     "retrieved_at": "2026-10-27T07:50:17.750998+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 0
+    "quality_flagged_pages": 2
   },
   {
     "run_id": "bulk_pdf_20261027T074245Z",
@@ -1593,7 +1593,7 @@
     "retrieved_at": "2026-10-27T07:50:26.995243+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 0
+    "quality_flagged_pages": 1
   },
   {
     "run_id": "bulk_pdf_20261027T074245Z",
@@ -1669,7 +1669,7 @@
     "retrieved_at": "2026-10-27T07:50:48.313003+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 0
+    "quality_flagged_pages": 1
   },
   {
     "run_id": "bulk_pdf_20261027T074245Z",
@@ -1688,7 +1688,7 @@
     "retrieved_at": "2026-10-27T07:50:51.475408+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 0
+    "quality_flagged_pages": 1
   },
   {
     "run_id": "bulk_pdf_20261027T074245Z",
@@ -1745,7 +1745,7 @@
     "retrieved_at": "2026-10-27T07:51:06.557570+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 0
+    "quality_flagged_pages": 2
   },
   {
     "run_id": "bulk_pdf_20261027T074245Z",
@@ -1783,7 +1783,7 @@
     "retrieved_at": "2026-10-27T07:51:11.972300+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 2
+    "quality_flagged_pages": 3
   },
   {
     "run_id": "bulk_pdf_20261027T074245Z",
@@ -1821,7 +1821,7 @@
     "retrieved_at": "2026-10-27T07:51:24.890174+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 0
+    "quality_flagged_pages": 1
   },
   {
     "run_id": "bulk_pdf_20261027T074245Z",
@@ -1859,7 +1859,7 @@
     "retrieved_at": "2026-10-27T07:51:32.286493+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 2
+    "quality_flagged_pages": 3
   },
   {
     "run_id": "bulk_pdf_20261027T074245Z",
@@ -1878,7 +1878,7 @@
     "retrieved_at": "2026-10-27T07:51:35.770814+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 0
+    "quality_flagged_pages": 1
   },
   {
     "run_id": "bulk_pdf_20261027T074245Z",
@@ -1916,7 +1916,7 @@
     "retrieved_at": "2026-10-27T07:51:49.708700+00:00",
     "extraction_status": "completed_unreviewed",
     "cleaning_status": "completed_unreviewed",
-    "quality_flagged_pages": 0
+    "quality_flagged_pages": 2
   },
   {
     "run_id": "security_sample_20261027T070841Z",

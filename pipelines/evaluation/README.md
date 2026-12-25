@@ -1,6 +1,6 @@
 # 十二份资料与五十题开发闭环
 
-当前交付批次 pilot_20261129_v2。四类各3份，共12份39页，生成40个候选片段；其中21个超过长度软限制，27个需要布局复核。所有文件仍为候选，正式人工审核通过数为0。
+当前交付批次 pilot_20261225_v3。四类各3份，共12份39页，生成40个候选片段；其中21个超过长度软限制，27个需要布局复核。所有文件仍为候选，正式人工审核通过数为0。
 
 50题种子保存在 data/metadata/evaluation/pilot-v1-seed.json，包含36道有引用题、8道指定资料不足以回答的价格题、6道无条件兼容性证据不足题。题目为待人工复核草案；有引用题均记录精确页码、清洗文本偏移、原文引述与候选片段ID。
 
@@ -23,9 +23,9 @@ uv run --group collection pytest -q
 
 ## 人工核验顺序
 
-先打开 reports/evaluation/pilot_20261129_v2/review.html，对照PDF逐项核对型号版本、数字单位、参数条件和原文页码，再在 review-checklist.csv 填 reviewer、decision、notes。CSV仅是工作表，本版没有自动签核或发布功能，不会因填写表格而改变正式库状态。修改题目草案后重新建新批次，不改写历史日志。
+先打开 reports/evaluation/pilot_20261225_v3/review.html，对照PDF逐项核对型号版本、数字单位、参数条件和原文页码，再在 review-checklist.csv 填 reviewer、decision、notes。CSV仅是工作表，本版没有自动签核或发布功能，不会因填写表格而改变正式库状态。修改题目草案后重新建新批次，不改写历史日志。
 
-已对12份资料各抽查1页，观察记录在 inspection/observations.json；这不是39页全量人工审核。AP-20NB/NBR与AP-360B/BR为系列共用文档，必须区分列和供电类型。A8207-VE与Mk II归在同一型号家族，避免分到不同题组。
+旧批次 pilot_20261129_v2 曾对12份资料各抽查1页，记录位于 reports/evaluation/pilot_20261129_v2/inspection/observations.json；这不是39页全量人工审核。AP-20NB/NBR与AP-360B/BR为系列共用文档，必须区分列和供电类型。A8207-VE与Mk II归在同一型号家族，避免分到不同题组。
 
 ## 评测口径
 

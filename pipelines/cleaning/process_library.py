@@ -76,8 +76,8 @@ def run(run_id):
                     extraction_error=None
                     try:raw=page.extract_text() or ''
                     except Exception as exc:raw='';extraction_error=str(exc);errors+=1
-                    cleaned,mapping,changes=clean_page(raw)
-                    flags=quality_flags(raw,cleaned)
+                    cleaned,mapping,changes=clean_page(raw, lambda: page.extract_text(extraction_mode='layout'))
+                    flags=quality_flags(raw,cleaned,changes)
                     if extraction_error:flags.append('extraction_error')
                     base=dict(asset_id=source['asset_id'],source_run_id=source['source_run_id'],processing_run_id=run_id,page=page_number,raw_sha256=sha)
                     raw_record=dict(base,text=raw,text_sha256=text_hash(raw),extraction_error=extraction_error)
@@ -147,6 +147,8 @@ def summarize(paths,manifest):
 def publish(run_id):
     paths=locations(run_id)
     manifest=json.loads((paths['metadata']/'manifest.json').read_text())
+    if manifest['rules_version'] != VERSION:
+        raise ValueError('清洗规则版本不一致，请使用对应版本重放')
     if manifest['status']!='completed':raise ValueError('存在提取错误或未完成文档，请先检查，不能发布为全库完成')
     before=paths['logs']/'before-publish'
     if before.exists() and any(before.iterdir()):raise ValueError('已有发布备份，禁止覆盖；请检查 publication.json 与发布日志')
@@ -161,9 +163,11 @@ def publish(run_id):
         clean_rows=list(read_jsonl(ROOT/record['cleaned_path']))
         map_rows=list(read_jsonl(ROOT/record['cleaned_map_path']))
         if len(raw_rows)!=record['page_count'] or len(clean_rows)!=len(raw_rows) or len(map_rows)!=len(raw_rows):raise ValueError('页数不一致')
-        for raw,clean,mapping in zip(raw_rows,clean_rows,map_rows,strict=True):
-            expected,maps,_=clean_page(raw['text'])
-            if expected!=clean['text'] or maps!=mapping['mapping'] or text_hash(expected)!=clean['text_sha256']:
+        reader=PdfReader(ROOT/record['raw_pdf_path'])
+        for number,(raw,clean,mapping) in enumerate(zip(raw_rows,clean_rows,map_rows,strict=True),1):
+            expected,maps,changes=clean_page(raw['text'], lambda: reader.pages[number-1].extract_text(extraction_mode='layout'))
+            if (expected!=clean['text'] or maps!=mapping['mapping'] or text_hash(expected)!=clean['text_sha256']
+                    or quality_flags(raw['text'],expected,changes)!=clean['quality_flags']):
                 raise ValueError('清洗结果无法由原始页文本和规则重放')
     before.mkdir(exist_ok=True)
     library=ROOT/'database/sqlite/library.sqlite3'

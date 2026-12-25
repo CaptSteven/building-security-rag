@@ -1,0 +1,30 @@
+{
+  "run_id": "pilot_20261225_v3",
+  "corpus_scope": "current full library; 110 PDFs, not restricted to the 12-document sample",
+  "annotation_status": "provisional agent draft; human sign-off pending",
+  "supported_cases": 36,
+  "page_hit_at_5": 0.8611111111111112,
+  "evidence_span_hit_at_5": 0.8055555555555556,
+  "mrr_at_5": 0.6944444444444444,
+  "negative_cases_with_candidates": 12,
+  "negative_cases": 14,
+  "abstention_accuracy": null,
+  "answer_accuracy": null,
+  "model_api_called": false,
+  "negative_note": "retrieval candidates do not demonstrate an answer; refusal is not evaluated without a generator and reviewed evidence",
+  "library_sha256": "2e24604d48b3818c93ef937110ba4c870774a067c4f7f019a036c84f97c7a2fe",
+  "cases_sha256": "db23299a036f4bf7f0097c0e1bea60d71cd03071c29dcbcb3309fdc29a5aced5",
+  "retriever_code_sha256": "eb97336221096bdc6c5291d6e7768235e91e11bbb8f471c8c46abee372faf542",
+  "by_split": {
+    "dev": {
+      "cases": 24,
+      "page_hits": 19,
+      "span_hits": 17
+    },
+    "heldout": {
+      "cases": 12,
+      "page_hits": 12,
+      "span_hits": 12
+    }
+  }
+}

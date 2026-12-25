@@ -13,7 +13,7 @@ from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field
 from .config import PROJECT_ROOT, settings
 from .providers import Providers
-from .retrieval import attach_index, excerpt, ranked_pages
+from .retrieval import attach_index, excerpt, query_features, ranked_pages
 
 router = APIRouter(prefix='/api/library', tags=['本地资料库'])
 
@@ -103,9 +103,10 @@ def documents(q:str=Query('',max_length=200),category:str='',brand:str='',kind:s
 
 
 @router.get('/documents.csv')
-def export_csv():
+def export_csv(q:str=Query('',max_length=200),category:str='',brand:str='',kind:str='',extraction:str=''):
+    clause,args=where(q,category,brand,kind,extraction)
     with database() as db:
-        rows=db.execute(SELECT+" WHERE a.status='downloaded' AND lower(a.path) LIKE '%.pdf' ORDER BY a.run_id,a.asset_id").fetchall()
+        rows=db.execute(SELECT+' WHERE '+clause+' ORDER BY a.run_id DESC,d.category,d.model,a.asset_id',args).fetchall()
     stream=io.StringIO();writer=csv.writer(stream)
     writer.writerow(['批次','编号','品牌','产品/系列','设备类别','资料类型','页数','SHA-256','相对路径','官方来源'])
     for r in rows:
@@ -185,10 +186,14 @@ def evidence_record(row, query, terms, citation):
         content = text[start:start+1300]
     else:
         start, content = excerpt(text, query)
+    flags = json.loads(row.pop('flags_json'))
+    # Raw extraction and earlier snapshots may lack the new quality annotations.
+    if re.search(r'(?m)^(?:[0-9]{1,2}\r?\n){1,2}[0-9]{1,2}°', text) and 'split_degree_review' not in flags:
+        flags.append('split_degree_review')
     row.update(
         content=content, start=start, end=start+len(content),
         page_sha256=hashlib.sha256(text.encode()).hexdigest(),
-        quality_flags=json.loads(row.pop('flags_json')),
+        quality_flags=flags,
         source_url=meta.get('source_url') or row['source_url'],
         source_page=meta.get('discovered_on') or row['source_page'],
         file_url=f"/api/library/documents/{row['run_id']}/{row['asset_id']}/file",
@@ -199,7 +204,9 @@ def evidence_record(row, query, terms, citation):
 
 def generation_limit(question):
     """The catalog contains manufacturer documents, not transaction or interoperability records."""
-    if re.search(r'成交价|报价|市场价|售价|多少钱|价格|(?:purchase|current|market|sale) price|how much does .+ cost', question, re.I):
+    if re.search(r'成交价|报价|市场价|售价|多少钱|价格|价钱|单价|'
+                 r'(?<![a-z0-9])(?:prices?|pricing|costs?(?!-effective)|quotation|how much (?:is|are))(?![a-z0-9])',
+                 question, re.I):
         return '资料库未收录交易或报价记录，无法据此确认价格。'
     if (re.search(r'兼容|互通|互联|compatib|interoperab', question, re.I)
             and re.search(r'保证|任意|所有|无条件|一定|全部|guarantee|unconditional|all (?:versions|firmware|platforms)', question, re.I)):
@@ -235,20 +242,29 @@ def search(body: SearchBody):
             pattern = re.compile(r"(?<![a-z0-9])" + re.escape(body.protocol) + r"(?![a-z0-9])", re.I)
             db.create_function('mentions', 1, lambda text: bool(pattern.search(text)), deterministic=True)
             scope += ' AND mentions(p.text)'
+        models = [r[0] for r in db.execute("SELECT DISTINCT model FROM downloaded_pdfs WHERE model IS NOT NULL")]
+        requested, hints, features, missing = query_features(question, models)
+        # Family manuals may list variants absent from the catalog. Only allow
+        # those on pages explicitly mentioning every unlisted code as a whole.
+        if missing:
+            codes = [re.compile(r'(?<![a-z0-9-])'+re.escape(code)+r'(?![a-z0-9-])', re.I) for code in missing]
+            db.create_function('has_codes', 1, lambda text: all(c.search(text) for c in codes), deterministic=True)
+            scope += ' AND has_codes(p.text)'
+        trace = {'model_terms': sorted(requested), 'unknown_models': []}
         if hybrid:
             index = attach_index(db, settings().library_database)
             if not index:
                 raise HTTPException(409, '清洗文本索引缺失或与资料库不匹配，请切换关键词检索或重建索引')
             scope += ' AND p.rowid IN (SELECT page_id FROM sparse.indexed_pages)'
-            ranking, query, trace = ranked_pages(db, question, scope, args, body.top_k)
-            trace['index'] = index
+            ranking, query = ranked_pages(db, question, scope, args, body.top_k, requested, hints, features)
+            trace.update(index=index, query_terms=sorted(query), translations=hints)
             rows = []
             for pk, score, cosine in ranking:
                 row = db.execute(f"SELECT {select} WHERE p.rowid=?", (pk,)).fetchone()
                 rows.append(dict(row, retrieval_score=score, cosine=cosine))
         else:
             rows, terms = keyword_pages(db, question, select, scope, args, body.top_k)
-            trace = {'query_terms': terms}
+            trace['query_terms'] = terms
         counts = db.execute(f"""SELECT count(*),coalesce(sum(n),0) FROM
             (SELECT count(*) AS n {join} WHERE {scope} GROUP BY a.run_id,a.asset_id)""", args).fetchone()
     results = [evidence_record(row, query, terms, f'S{i}') for i, row in enumerate(rows, 1)]
@@ -257,7 +273,13 @@ def search(body: SearchBody):
     limit = generation_limit(question)
     if limit:
         warnings.append(limit)
-    if body.generate and not limit:
+    if missing and not results:
+        trace['unknown_models'] = sorted(missing)
+        warnings.append('当前范围未找到完整型号 ' + '、'.join(sorted(missing)).upper() + ' 的对应证据，请核对型号或筛选条件。')
+    if any('split_degree_review' in r['quality_flags'] for r in results):
+        warnings.append('检测到度数可能被断行拆分，已暂停生成，请对照 PDF 原件核验。')
+    blocked = bool(warnings)
+    if body.generate and not blocked:
         if not results:
             answer = '现有提取文本中没有找到对应证据，无法据此回答。'
         else:
@@ -267,9 +289,7 @@ def search(body: SearchBody):
                 answer = None
                 warnings.append('模型引用缺失或包含无效编号，回答已隐藏。请检查原文证据。')
     trace['filters'] = body.model_dump(include={'category', 'brand', 'device_model', 'kind', 'protocol', 'top_k'})
-    if trace.get('unknown_models'):
-        warnings.append('资料目录中未找到完整型号 ' + '、'.join(trace['unknown_models']) + '，请核对型号或切换关键词检索。')
-    return dict(evidence=results, answer=answer, warnings=warnings, mode=body.mode, generation_blocked=bool(limit),
+    return dict(evidence=results, answer=answer, warnings=warnings, mode=body.mode, generation_blocked=blocked,
                 indexed_documents=counts[0], indexed_pages=counts[1], retrieval=trace,
                 text_source=body.text_source, note='页内偏移按 Unicode 字符计，左闭右开。内容与表格请对照原始 PDF 核验。')
 
@@ -317,7 +337,7 @@ def processing():
             JOIN devices d ON a.run_id=d.run_id AND a.device_id=d.device_id
             WHERE c.flags_json!='[]' ORDER BY c.run_id,c.asset_id,c.page""").fetchall()
     examples=[];seen=set()
-    for flag in ['empty_or_image_page','sparse_text_page','possible_fused_words','fragmented_short_lines','numeric_layout_review','replacement_character','extraction_error']:
+    for flag in ['split_degree_review','degree_layout_checked','empty_or_image_page','sparse_text_page','possible_fused_words','fragmented_short_lines','numeric_layout_review','replacement_character','extraction_error']:
         added=0
         for row in rows:
             key=(row['run_id'],row['asset_id'],row['page'])

@@ -24,7 +24,7 @@ export async function exportCsv(path='/documents.csv',filename='安保设备资�
 export const size=(bytes:number)=>bytes>=1e6?`${(bytes/1e6).toFixed(1)} MB`:`${Math.round(bytes/1000)} KB`;
 export const displayModel=(model:string)=>model.startsWith('family-')?'系列 / 集成资料（型号待核验）':model.replace(/^AXIS\s+/, '');
 
-export const qualityNames:Record<string,string>={empty_or_image_page:'空白 / 图片页候选',sparse_text_page:'文本稀疏',possible_fused_words:'疑似单词黏连',fragmented_short_lines:'短行碎片',numeric_layout_review:'密集数字布局',replacement_character:'替换字符',extraction_error:'提取异常'};
+export const qualityNames:Record<string,string>={empty_or_image_page:'空白 / 图片页候选',sparse_text_page:'文本稀疏',possible_fused_words:'疑似单词黏连',fragmented_short_lines:'短行碎片',degree_layout_checked:'度数断行已按版面合并',split_degree_review:'度数疑似断行',numeric_layout_review:'密集数字布局',replacement_character:'替换字符',extraction_error:'提取异常'};
 export interface Processing {excluded_pages?:Pick<Evidence,'run_id'|'asset_id'|'page'|'model'|'category'>[];latest:null|{processing_run_id:string;rules_version:string;completed_at:string;summary:{documents:number;pages:number;flagged_pages:number;flagged_documents:number;changed_pages:number;raw_characters:number;clean_characters:number;human_reviewed_documents:number;quality_flag_counts:Record<string,number>};rules:{rules:Record<string,string>;forbidden:string[]}};examples:{run_id:string;asset_id:string;page:number;model:string;category:string;snippet:string;quality_flags:string[]}[]}
 
 export type DeepSeekModel='deepseek-flash'|'deepseek-v4-pro';

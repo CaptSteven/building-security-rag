@@ -42,7 +42,7 @@ uv run python backend/dev.py
 | 资料浏览、关键词与混合检索、DeepSeek 问答 | 人工核验、复杂表格恢复 |
 | 104 份资料、1,848 页已建稀疏向量索引 | 图像页识别、审核后的 pgvector 语义检索 |
 
-[检索对照报告](reports/evaluation/retrieval_tfidf_v2/README.md)记录了 50 道开发题的结果。40 页缺少有效检索词，可在「数据处理」中查看。检索免费，生成回答使用自己的 DeepSeek Key。
+[检索对照报告](reports/evaluation/retrieval_20261225_v3/README.md)记录了 50 道开发题的结果。40 页缺少有效检索词，可在「数据处理」中查看。检索免费，生成回答使用自己的 DeepSeek Key。
 
 ## 技术与文档
 

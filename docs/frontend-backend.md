@@ -27,7 +27,7 @@ uv run python backend/dev.py
 | GET /api/health | API 进程健康状态，不依赖 PostgreSQL |
 | GET /api/library/summary | PDF 数量、页数、类别、已提取文本与批次 |
 | GET /api/library/documents | q/category/brand/kind/extraction 筛选和 page/page_size 分页 |
-| GET /api/library/documents.csv | 导出完整资料清单 |
+| GET /api/library/documents.csv | 与列表共用 q、category、brand、kind、extraction 筛选，跨页导出全部匹配项。无筛选时导出全库 |
 | GET /api/library/documents/{run_id}/{asset_id} | 元数据与少量提取文本预览 |
 | GET /api/library/documents/{run_id}/{asset_id}/file | 返回清单中已登记的 PDF 原件 |
 | POST /api/library/search | mode=keyword/hybrid 查询原文关键词或使用页级稀疏向量和关系筛选 |
@@ -42,7 +42,7 @@ uv run python backend/dev.py
 
 ## 真实状态
 
-- 已归档 110 份 PDF、1,888 页，110 份资料的 1,888 页均有原始提取和保守清洗文本；550 页有核验标记，人工核验通过资料数仍为 0。
+- 已归档 110 份 PDF、1,888 页，110 份资料的 1,888 页均有原始提取和保守清洗文本；564 页有核验标记，人工核验通过资料数仍为 0。
 - 原始与清洗文本都能做关键词查询。混合检索使用清洗文本和独立的页级 TF-IDF 索引。试验切分与 PostgreSQL 服务独立。
 - 同一设备的不同来源、硬件变体与资料版本仍需人工核验；界面不推断兼容性。
 - CHAT_API_KEY 为空时只查证据；配置后可显式选择生成，问题与证据会发送到相应服务。模型引用编号错误时隐藏回答。
@@ -70,6 +70,7 @@ curl http://127.0.0.1:8000/api/library/search \
 2. `category`、`brand`、`kind`、`device_model` 是设备与文档目录中的精确筛选条件。完整型号取自 `/summary` 的 `search_facets`。聊天模型仍使用 `model` 字段。可选 `protocol` 限制同一页须出现 ONVIF、RTSP、OSDP、Wiegand、SIP 或 PoE 中指定的一个独立词。该字段表示原文提及，不推断支持或互操作性。
 3. 混合查询仅接受 `text_source=cleaned`。识别目录型号并区分硬件变体，使用内置中英文词典扩展常见问题。对匹配页计算稀疏余弦相似度，加上 0.12 倍的检索词覆盖率。识别到型号时，参数表额外加 0.08。仅查询型号时可依据目录召回。按得分、批次、资料号和页码稳定排序。
 4. 在页内寻找最多 420 个字符的密集命中区，向两侧扩展出最长 1,300 字符的连续证据。导出记录包含筛选条件、扩展词和检索版本。每项证据的 `start`、`end` 对应所选页文本的 Unicode 字符区间，含起点、不含终点。可用 `page_sha256` 和 `processing_run_id` 对照清洗记录。PDF 哈希由 `sha256` 提供。
-5. 缺失或过期索引会禁用混合模式，显式提交返回 409。原始和清洗文本的关键词检索仍可用。无有效词的页可在数据处理页核对原件。价格和保证跨版本兼容等问题命中范围规则时保留检索结果，跳过生成。
+5. 缺失或过期索引会禁用混合模式，显式提交返回 409。原始和清洗文本的关键词检索仍可用。无有效词的页可在数据处理页核对原件。中英文询价、保证跨版本兼容、未解决的度数断行会保留候选并跳过生成。
+6. 对形如字母加四位数字或字母加连字符和数字的未登记型号，两种模式都要求候选页完整提及该标识，避免只因 PoE 等常见词误召回。没有对应证据时返回空列表、型号提示和 `generation_blocked=true`。该识别规则不覆盖所有厂商的型号写法。
 
-[对照实验与限制](../reports/evaluation/retrieval_tfidf_v2/README.md) · [索引表结构](../database/sqlite/retrieval_schema.sql)
+[对照实验与限制](../reports/evaluation/retrieval_20261225_v3/README.md) · [索引表结构](../database/sqlite/retrieval_schema.sql)

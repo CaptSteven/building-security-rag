@@ -12,6 +12,6 @@
 
 每轮使用独立 run_id。数据库文件存放在 database/，报告在 reports/，运行日志在 logs/。原件更新应创建新版本，不在原文件上清洗、删页或翻译。
 
-metadata/processing/<processing_run_id>/ 保存输入快照、规则、处理清单与发布记录。原始提取层与清洗层以 PDF SHA-256、来源 run_id、asset_id、页码关联。当前清洗仅规范空白，不等于内容审核。
+metadata/processing/<processing_run_id>/ 保存输入快照、规则、处理清单与发布记录。原始提取层与清洗层以 PDF SHA-256、来源 run_id、asset_id、页码关联。当前清洗规范空白，并用同页版面和相邻文字核对度数断行。每次合并在映射里记录 join_split_degree，仍需人工核验。
 
-metadata/evaluation/<pilot_run_id>/ 为独立开发样本、评测题草案、规则和哈希清单；当前批次 pilot_20261129_v2。正式来源清单与上线快照不因试验自动更新。
+metadata/evaluation/<pilot_run_id>/ 为独立开发样本、评测题草案、规则和哈希清单；当前批次 pilot_20261225_v3。正式来源清单与上线快照不因试验自动更新。

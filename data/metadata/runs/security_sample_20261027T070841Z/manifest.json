@@ -52,8 +52,8 @@
       "etag": "\"648cee210623e1042ba73115e380d067\"",
       "last_modified": "Thu, 24 Sep 2026 12:25:33 GMT",
       "original_url_filename": "datasheet-axis-m2035-le-bullet-camera-en-US-555402.pdf",
-      "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/89a672d4ae8ef9154a24e8010ecd32db660b3b9c4e04b8dd56cbfc230d244d95.jsonl",
-      "extracted_sha256": "71c8b8cb7e05393ba2c7ccc76066a7c7dd302e0e2c3706a211a55d15f2ce0033",
+      "extracted_path": "data/interim/extracted/cleaning_20261225T171130Z/v1/89a672d4ae8ef9154a24e8010ecd32db660b3b9c4e04b8dd56cbfc230d244d95.jsonl",
+      "extracted_sha256": "047f71d72d48ea9c06bb03d0f371bedb580a640bec77fa5b22e3bcd95a5f6c10",
       "extraction_status": "completed_unreviewed",
       "extraction_history": [
         {
@@ -66,15 +66,21 @@
           "extracted_sha256": "7ed72b31db2fad6b88a5da827883b6ec2b99f26534bd5471bcd34b3e7e20cf48",
           "extraction_status": "completed_unreviewed",
           "processing_run_id": null
+        },
+        {
+          "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/89a672d4ae8ef9154a24e8010ecd32db660b3b9c4e04b8dd56cbfc230d244d95.jsonl",
+          "extracted_sha256": "71c8b8cb7e05393ba2c7ccc76066a7c7dd302e0e2c3706a211a55d15f2ce0033",
+          "extraction_status": "completed_unreviewed",
+          "processing_run_id": "cleaning_20261027T084605Z"
         }
       ],
-      "cleaned_path": "data/processed/cleaned/cleaning_20261027T084605Z/89a672d4ae8ef9154a24e8010ecd32db660b3b9c4e04b8dd56cbfc230d244d95.jsonl",
-      "cleaned_sha256": "5a354db213c7891c9f1f53483bc1e16d96d4c2222d547b1de25f7bc71e54eb30",
-      "cleaned_map_path": "data/processed/cleaned/cleaning_20261027T084605Z/89a672d4ae8ef9154a24e8010ecd32db660b3b9c4e04b8dd56cbfc230d244d95.map.jsonl",
-      "cleaned_map_sha256": "4c1f0228c96c4efaff4756a945e21cfbcb2545fc4663b32f165f4bbf23ca08fb",
-      "processing_run_id": "cleaning_20261027T084605Z",
+      "cleaned_path": "data/processed/cleaned/cleaning_20261225T171130Z/89a672d4ae8ef9154a24e8010ecd32db660b3b9c4e04b8dd56cbfc230d244d95.jsonl",
+      "cleaned_sha256": "eae0a57b16d612f93b4d22b5b132ebd5dbda670d800c92f088afc06ee09adfa3",
+      "cleaned_map_path": "data/processed/cleaned/cleaning_20261225T171130Z/89a672d4ae8ef9154a24e8010ecd32db660b3b9c4e04b8dd56cbfc230d244d95.map.jsonl",
+      "cleaned_map_sha256": "22ee959b4229cf417d1f9331bccf4b9a0eb52a3bd06f2aa0c85f6cb06a30580e",
+      "processing_run_id": "cleaning_20261225T171130Z",
       "cleaning_status": "completed_unreviewed",
-      "cleaning_rules_version": "conservative-whitespace-v1",
+      "cleaning_rules_version": "layout-checked-whitespace-v2",
       "quality_flag_counts": {
         "possible_fused_words": 3
       },
@@ -102,8 +108,8 @@
       "etag": "\"5cfe10844d285155f89ed77ad2fee23f\"",
       "last_modified": "Fri, 22 May 2026 17:04:39 GMT",
       "original_url_filename": "installation-guide-axis-m20-bullet-camera-series-en-US-466580.pdf",
-      "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/9cce78363b9572d4e37a6cd4d619cbed997f5d3626d23c581c926896697dd752.jsonl",
-      "extracted_sha256": "98688c69a5d2d9142077492ce1db893853dbe61c7d6e7f6d5c74a98adeed164d",
+      "extracted_path": "data/interim/extracted/cleaning_20261225T171130Z/v1/9cce78363b9572d4e37a6cd4d619cbed997f5d3626d23c581c926896697dd752.jsonl",
+      "extracted_sha256": "9e2b322a16d49b4f3a196bba72892139ca8c1a1519e49f0d83be336ab885a968",
       "extraction_status": "completed_unreviewed",
       "extraction_history": [
         {
@@ -116,15 +122,21 @@
           "extracted_sha256": "c1552a88512a1b374351e753a0baff7977160a62a0cd260a563e5311d6cecff4",
           "extraction_status": "completed_unreviewed",
           "processing_run_id": null
+        },
+        {
+          "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/9cce78363b9572d4e37a6cd4d619cbed997f5d3626d23c581c926896697dd752.jsonl",
+          "extracted_sha256": "98688c69a5d2d9142077492ce1db893853dbe61c7d6e7f6d5c74a98adeed164d",
+          "extraction_status": "completed_unreviewed",
+          "processing_run_id": "cleaning_20261027T084605Z"
         }
       ],
-      "cleaned_path": "data/processed/cleaned/cleaning_20261027T084605Z/9cce78363b9572d4e37a6cd4d619cbed997f5d3626d23c581c926896697dd752.jsonl",
-      "cleaned_sha256": "b32f43ed9ab34f6c5bee7e2d0a95e4e4cfaa7cc96dd04f1c26ec5363e0999bd1",
-      "cleaned_map_path": "data/processed/cleaned/cleaning_20261027T084605Z/9cce78363b9572d4e37a6cd4d619cbed997f5d3626d23c581c926896697dd752.map.jsonl",
-      "cleaned_map_sha256": "90ccbe217467899093f5d45606e4df43dd90eea77fae39f084125e576a4c9fa2",
-      "processing_run_id": "cleaning_20261027T084605Z",
+      "cleaned_path": "data/processed/cleaned/cleaning_20261225T171130Z/9cce78363b9572d4e37a6cd4d619cbed997f5d3626d23c581c926896697dd752.jsonl",
+      "cleaned_sha256": "b0020fa5ede73b2f7ad8b901d3a030052afb79ffe50b51234eca56695c64fc7a",
+      "cleaned_map_path": "data/processed/cleaned/cleaning_20261225T171130Z/9cce78363b9572d4e37a6cd4d619cbed997f5d3626d23c581c926896697dd752.map.jsonl",
+      "cleaned_map_sha256": "8af00f7212b417460313d396e3745e41e867ecdf9edf5026bee93c5dec750779",
+      "processing_run_id": "cleaning_20261225T171130Z",
       "cleaning_status": "completed_unreviewed",
-      "cleaning_rules_version": "conservative-whitespace-v1",
+      "cleaning_rules_version": "layout-checked-whitespace-v2",
       "quality_flag_counts": {
         "fragmented_short_lines": 7,
         "sparse_text_page": 18
@@ -168,8 +180,8 @@
       "etag": "\"251ad2f8da12d19ce959622a21a9e462\"",
       "last_modified": "Fri, 22 May 2026 19:14:15 GMT",
       "original_url_filename": "datasheet-axis-a1210-network-door-controller-en-US-529301.pdf",
-      "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00.jsonl",
-      "extracted_sha256": "370227b4d133f8c5c2a97bcb9132685cf766fdd6956568ca0f4a9bc6dcca63a3",
+      "extracted_path": "data/interim/extracted/cleaning_20261225T171130Z/v1/50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00.jsonl",
+      "extracted_sha256": "4b6d04d2f57d0a43d6ad91a8bbd0747811cd5edf3eaa8f62721fd981bbe4ddaf",
       "extraction_status": "completed_unreviewed",
       "extraction_history": [
         {
@@ -182,15 +194,21 @@
           "extracted_sha256": "ac4f52108862214406e0a9e5ac48d42f9b5543dbd2d128389f2e7b191e0bb78d",
           "extraction_status": "completed_unreviewed",
           "processing_run_id": null
+        },
+        {
+          "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00.jsonl",
+          "extracted_sha256": "370227b4d133f8c5c2a97bcb9132685cf766fdd6956568ca0f4a9bc6dcca63a3",
+          "extraction_status": "completed_unreviewed",
+          "processing_run_id": "cleaning_20261027T084605Z"
         }
       ],
-      "cleaned_path": "data/processed/cleaned/cleaning_20261027T084605Z/50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00.jsonl",
-      "cleaned_sha256": "23f8dc447835bbb2e45144d0b4ac3269c9d54523b82c4f7651fc0b6fba3c474c",
-      "cleaned_map_path": "data/processed/cleaned/cleaning_20261027T084605Z/50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00.map.jsonl",
-      "cleaned_map_sha256": "3f44cba0c8f554e28524f007419f6b50467f82603d1ef2d983bf03679d43e31e",
-      "processing_run_id": "cleaning_20261027T084605Z",
+      "cleaned_path": "data/processed/cleaned/cleaning_20261225T171130Z/50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00.jsonl",
+      "cleaned_sha256": "17fd8415fd1ec656e06a20388a7c277672392604a58bb3a48d18cf9d860d51d4",
+      "cleaned_map_path": "data/processed/cleaned/cleaning_20261225T171130Z/50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00.map.jsonl",
+      "cleaned_map_sha256": "a42f9db4b703a6f57c1d8409b15e24ee2b337f1b31f4fc035d3caad37306feab",
+      "processing_run_id": "cleaning_20261225T171130Z",
       "cleaning_status": "completed_unreviewed",
-      "cleaning_rules_version": "conservative-whitespace-v1",
+      "cleaning_rules_version": "layout-checked-whitespace-v2",
       "quality_flag_counts": {
         "possible_fused_words": 1,
         "sparse_text_page": 1
@@ -219,8 +237,8 @@
       "etag": "\"21b0eca5faee4d61edef785e7dc327cc\"",
       "last_modified": "Fri, 22 May 2026 16:19:36 GMT",
       "original_url_filename": "axis-a12--electrical-wiring-drawings-en-US-519201.pdf",
-      "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/8b5a1adda92cb967390f4eab3dfe21127c69e045147be13e3f4ad3e11877202f.jsonl",
-      "extracted_sha256": "ba415765877ce3b099f553ecb601fa6d746a7329374959191da83f00b6ba3696",
+      "extracted_path": "data/interim/extracted/cleaning_20261225T171130Z/v1/8b5a1adda92cb967390f4eab3dfe21127c69e045147be13e3f4ad3e11877202f.jsonl",
+      "extracted_sha256": "1eb331b12842bba767011b6e26ea736ebe9a92802806e5c5892a7b9e0257f88f",
       "extraction_status": "completed_unreviewed",
       "extraction_history": [
         {
@@ -233,15 +251,21 @@
           "extracted_sha256": "1a6d5c0c82f1e11639e3b3b412caf7b4da12c89ef1a76b399980183ab108e339",
           "extraction_status": "completed_unreviewed",
           "processing_run_id": null
+        },
+        {
+          "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/8b5a1adda92cb967390f4eab3dfe21127c69e045147be13e3f4ad3e11877202f.jsonl",
+          "extracted_sha256": "ba415765877ce3b099f553ecb601fa6d746a7329374959191da83f00b6ba3696",
+          "extraction_status": "completed_unreviewed",
+          "processing_run_id": "cleaning_20261027T084605Z"
         }
       ],
-      "cleaned_path": "data/processed/cleaned/cleaning_20261027T084605Z/8b5a1adda92cb967390f4eab3dfe21127c69e045147be13e3f4ad3e11877202f.jsonl",
-      "cleaned_sha256": "095b98c0c04bdbc8e23c10b77bebd30dfe22641dcfe967ae5a8f3b0f23352263",
-      "cleaned_map_path": "data/processed/cleaned/cleaning_20261027T084605Z/8b5a1adda92cb967390f4eab3dfe21127c69e045147be13e3f4ad3e11877202f.map.jsonl",
-      "cleaned_map_sha256": "0aa3df4bdc6dc930a8d8410af87f32eeee2a07d8043bbeec3d674a613d17f583",
-      "processing_run_id": "cleaning_20261027T084605Z",
+      "cleaned_path": "data/processed/cleaned/cleaning_20261225T171130Z/8b5a1adda92cb967390f4eab3dfe21127c69e045147be13e3f4ad3e11877202f.jsonl",
+      "cleaned_sha256": "98e99d64ada8190d017bbece2eb9ca961219d7dd0e64542ec3cb8edd96223497",
+      "cleaned_map_path": "data/processed/cleaned/cleaning_20261225T171130Z/8b5a1adda92cb967390f4eab3dfe21127c69e045147be13e3f4ad3e11877202f.map.jsonl",
+      "cleaned_map_sha256": "22209274a86c79c810c38e2704b76b1ecf33537fda9c5cab45196da8878f5305",
+      "processing_run_id": "cleaning_20261225T171130Z",
       "cleaning_status": "completed_unreviewed",
-      "cleaning_rules_version": "conservative-whitespace-v1",
+      "cleaning_rules_version": "layout-checked-whitespace-v2",
       "quality_flag_counts": {},
       "quality_flagged_pages": 0
     },
@@ -267,8 +291,8 @@
       "etag": "\"673679bad58761744cd8fca60f9b6064\"",
       "last_modified": "Fri, 22 May 2026 21:57:35 GMT",
       "original_url_filename": "installation-guide-axis-a1210-network-door-controller-en-US-424913.pdf",
-      "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/089ae4a09caaf0888a8d344fd7e6d6c225f4ce13a4ac80d7c2a2eb2dc0ca71f7.jsonl",
-      "extracted_sha256": "09aad99e157e3724db14dd121d10a2d6a57f4234fad5470212e86df65d069295",
+      "extracted_path": "data/interim/extracted/cleaning_20261225T171130Z/v1/089ae4a09caaf0888a8d344fd7e6d6c225f4ce13a4ac80d7c2a2eb2dc0ca71f7.jsonl",
+      "extracted_sha256": "e6747f771ec30093e964fb426fef0df95f8f276bcf4a76b1dfd2b0ae98d8fe6e",
       "extraction_status": "completed_unreviewed",
       "extraction_history": [
         {
@@ -281,15 +305,21 @@
           "extracted_sha256": "6b38fe829e533fbe23f911c8d815c45fd3225342c66169e4bbf3da270144722a",
           "extraction_status": "completed_unreviewed",
           "processing_run_id": null
+        },
+        {
+          "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/089ae4a09caaf0888a8d344fd7e6d6c225f4ce13a4ac80d7c2a2eb2dc0ca71f7.jsonl",
+          "extracted_sha256": "09aad99e157e3724db14dd121d10a2d6a57f4234fad5470212e86df65d069295",
+          "extraction_status": "completed_unreviewed",
+          "processing_run_id": "cleaning_20261027T084605Z"
         }
       ],
-      "cleaned_path": "data/processed/cleaned/cleaning_20261027T084605Z/089ae4a09caaf0888a8d344fd7e6d6c225f4ce13a4ac80d7c2a2eb2dc0ca71f7.jsonl",
-      "cleaned_sha256": "e29ff1f07131b54f8907945f33b37a12ca97c160f2869449c3fa511d9e1920ee",
-      "cleaned_map_path": "data/processed/cleaned/cleaning_20261027T084605Z/089ae4a09caaf0888a8d344fd7e6d6c225f4ce13a4ac80d7c2a2eb2dc0ca71f7.map.jsonl",
-      "cleaned_map_sha256": "84eaea65e593ef2fb6c332c7408912b7d654b8be6716c1e3e0a7e1d4aabe35b4",
-      "processing_run_id": "cleaning_20261027T084605Z",
+      "cleaned_path": "data/processed/cleaned/cleaning_20261225T171130Z/089ae4a09caaf0888a8d344fd7e6d6c225f4ce13a4ac80d7c2a2eb2dc0ca71f7.jsonl",
+      "cleaned_sha256": "22ecfc087fa11ffcd91dc7cd178a8a327c8f6d5fff463a125fffdfb40bb9ba8a",
+      "cleaned_map_path": "data/processed/cleaned/cleaning_20261225T171130Z/089ae4a09caaf0888a8d344fd7e6d6c225f4ce13a4ac80d7c2a2eb2dc0ca71f7.map.jsonl",
+      "cleaned_map_sha256": "2f8a5a146247ea82d045f86af27bb221a162e7cd5456a3e6e1b0c83f14538def",
+      "processing_run_id": "cleaning_20261225T171130Z",
       "cleaning_status": "completed_unreviewed",
-      "cleaning_rules_version": "conservative-whitespace-v1",
+      "cleaning_rules_version": "layout-checked-whitespace-v2",
       "quality_flag_counts": {
         "fragmented_short_lines": 6,
         "empty_or_image_page": 1,
@@ -319,8 +349,8 @@
       "etag": "\"e1c3db7a552b1362991b1d6bb42e1873\"",
       "last_modified": "Fri, 22 May 2026 20:16:02 GMT",
       "original_url_filename": "comparison-table-of-axis-network-door-controllers-en-US-426999.pdf",
-      "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/051c3c4111997080c2f8025440ac8ec8396934dce903d90b308d9f4a161e6d0f.jsonl",
-      "extracted_sha256": "83acd356e9b09a65022c89f64d268521611aa57d58cd8404b3dbe8093f3c3a57",
+      "extracted_path": "data/interim/extracted/cleaning_20261225T171130Z/v1/051c3c4111997080c2f8025440ac8ec8396934dce903d90b308d9f4a161e6d0f.jsonl",
+      "extracted_sha256": "120b365eb1afc5ca88cea6e7a4a5444e32da7f1d1751db005f03074bf23afcb0",
       "extraction_status": "completed_unreviewed",
       "extraction_history": [
         {
@@ -333,15 +363,21 @@
           "extracted_sha256": "fbac3f9b5e24ae492c457f6fca70a556f33ff88a4eef7e6243741a23ba4cbb58",
           "extraction_status": "completed_unreviewed",
           "processing_run_id": null
+        },
+        {
+          "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/051c3c4111997080c2f8025440ac8ec8396934dce903d90b308d9f4a161e6d0f.jsonl",
+          "extracted_sha256": "83acd356e9b09a65022c89f64d268521611aa57d58cd8404b3dbe8093f3c3a57",
+          "extraction_status": "completed_unreviewed",
+          "processing_run_id": "cleaning_20261027T084605Z"
         }
       ],
-      "cleaned_path": "data/processed/cleaned/cleaning_20261027T084605Z/051c3c4111997080c2f8025440ac8ec8396934dce903d90b308d9f4a161e6d0f.jsonl",
-      "cleaned_sha256": "16419a5f87e2a8cc39749e9effd6bfd0f4fdac6670f9c0e6087cbf85fa0a3cb3",
-      "cleaned_map_path": "data/processed/cleaned/cleaning_20261027T084605Z/051c3c4111997080c2f8025440ac8ec8396934dce903d90b308d9f4a161e6d0f.map.jsonl",
-      "cleaned_map_sha256": "b62ec05db87556eca4304ddaec18ba535f44bd8e1d924897a43a97c1b21bcb38",
-      "processing_run_id": "cleaning_20261027T084605Z",
+      "cleaned_path": "data/processed/cleaned/cleaning_20261225T171130Z/051c3c4111997080c2f8025440ac8ec8396934dce903d90b308d9f4a161e6d0f.jsonl",
+      "cleaned_sha256": "8aef664e1091594c3e5f77e0692aa5fe01f6b1b28d72f39df344aeb2944ea2ee",
+      "cleaned_map_path": "data/processed/cleaned/cleaning_20261225T171130Z/051c3c4111997080c2f8025440ac8ec8396934dce903d90b308d9f4a161e6d0f.map.jsonl",
+      "cleaned_map_sha256": "1557fa9c9c6ae00859b0abc01678463a84788e2c7f218bdcde31b3e21842f3a5",
+      "processing_run_id": "cleaning_20261225T171130Z",
       "cleaning_status": "completed_unreviewed",
-      "cleaning_rules_version": "conservative-whitespace-v1",
+      "cleaning_rules_version": "layout-checked-whitespace-v2",
       "quality_flag_counts": {},
       "quality_flagged_pages": 0
     },
@@ -367,8 +403,8 @@
       "etag": "\"4a321466a6c2b25869ad2e2362acc550\"",
       "last_modified": "Mon, 12 Oct 2026 08:15:14 GMT",
       "original_url_filename": "datasheet-axis-i8116-e-network-video-intercom-en-US-561112.pdf",
-      "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/6f2a35a7510b528c8a7b3bd7c80cee0d5eb9fd38543e679c0fe73e3d722ee1fb.jsonl",
-      "extracted_sha256": "961afe8ef98d8b71241908e29fc4d8dca9543b421a91e40ee648c9bc8fb05fe1",
+      "extracted_path": "data/interim/extracted/cleaning_20261225T171130Z/v1/6f2a35a7510b528c8a7b3bd7c80cee0d5eb9fd38543e679c0fe73e3d722ee1fb.jsonl",
+      "extracted_sha256": "22774a9fb38caf25550919db5cbc5b7e2f4f29e334f58d1989776e3d569e1a82",
       "extraction_status": "completed_unreviewed",
       "extraction_history": [
         {
@@ -381,15 +417,21 @@
           "extracted_sha256": "fa00b9c54c4c9fde0bb2560a579924aef71c81e17b1cc619d74064764d03fc97",
           "extraction_status": "completed_unreviewed",
           "processing_run_id": null
+        },
+        {
+          "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/6f2a35a7510b528c8a7b3bd7c80cee0d5eb9fd38543e679c0fe73e3d722ee1fb.jsonl",
+          "extracted_sha256": "961afe8ef98d8b71241908e29fc4d8dca9543b421a91e40ee648c9bc8fb05fe1",
+          "extraction_status": "completed_unreviewed",
+          "processing_run_id": "cleaning_20261027T084605Z"
         }
       ],
-      "cleaned_path": "data/processed/cleaned/cleaning_20261027T084605Z/6f2a35a7510b528c8a7b3bd7c80cee0d5eb9fd38543e679c0fe73e3d722ee1fb.jsonl",
-      "cleaned_sha256": "c0e832e1bcc1826b2cda69eb623a1f8595e05ef1178df087e55bf439fdae6d40",
-      "cleaned_map_path": "data/processed/cleaned/cleaning_20261027T084605Z/6f2a35a7510b528c8a7b3bd7c80cee0d5eb9fd38543e679c0fe73e3d722ee1fb.map.jsonl",
-      "cleaned_map_sha256": "8ca78b37a10e61c1acb22481691423e3f5bed0e333af64c9b166fe89a738bd63",
-      "processing_run_id": "cleaning_20261027T084605Z",
+      "cleaned_path": "data/processed/cleaned/cleaning_20261225T171130Z/6f2a35a7510b528c8a7b3bd7c80cee0d5eb9fd38543e679c0fe73e3d722ee1fb.jsonl",
+      "cleaned_sha256": "d631adc88e74924646d0ef5478480aad2585efd01388e219509e735a3545e14a",
+      "cleaned_map_path": "data/processed/cleaned/cleaning_20261225T171130Z/6f2a35a7510b528c8a7b3bd7c80cee0d5eb9fd38543e679c0fe73e3d722ee1fb.map.jsonl",
+      "cleaned_map_sha256": "cee148cc2f8eba90fdd50b51f0c02cfc101a4bfeaa6e83aca536987fefba0bdb",
+      "processing_run_id": "cleaning_20261225T171130Z",
       "cleaning_status": "completed_unreviewed",
-      "cleaning_rules_version": "conservative-whitespace-v1",
+      "cleaning_rules_version": "layout-checked-whitespace-v2",
       "quality_flag_counts": {
         "empty_or_image_page": 1
       },
@@ -417,8 +459,8 @@
       "etag": "\"f7500986a7ac888549ab76efc2818d5b\"",
       "last_modified": "Fri, 22 May 2026 22:46:49 GMT",
       "original_url_filename": "installation-guide-axis-i8116-e-network-video-intercom-en-US-403408.pdf",
-      "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/435836e97bfd67c6ec3e44be3c181b95d36e249af2f4f15dcbbb909aeab8f2ea.jsonl",
-      "extracted_sha256": "97a238193c74986898ab6e3dd310b6ce826fbab7960b016c7cdc584eba6e441b",
+      "extracted_path": "data/interim/extracted/cleaning_20261225T171130Z/v1/435836e97bfd67c6ec3e44be3c181b95d36e249af2f4f15dcbbb909aeab8f2ea.jsonl",
+      "extracted_sha256": "851ff75edc774d2940d181cf847838e5246daf1e8f21736c53f0691627177265",
       "extraction_status": "completed_unreviewed",
       "extraction_history": [
         {
@@ -431,15 +473,21 @@
           "extracted_sha256": "9dc4e683697e57653a336cee2cc0ec26952dcae578c264dc502f34cfedadf261",
           "extraction_status": "completed_unreviewed",
           "processing_run_id": null
+        },
+        {
+          "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/435836e97bfd67c6ec3e44be3c181b95d36e249af2f4f15dcbbb909aeab8f2ea.jsonl",
+          "extracted_sha256": "97a238193c74986898ab6e3dd310b6ce826fbab7960b016c7cdc584eba6e441b",
+          "extraction_status": "completed_unreviewed",
+          "processing_run_id": "cleaning_20261027T084605Z"
         }
       ],
-      "cleaned_path": "data/processed/cleaned/cleaning_20261027T084605Z/435836e97bfd67c6ec3e44be3c181b95d36e249af2f4f15dcbbb909aeab8f2ea.jsonl",
-      "cleaned_sha256": "e25c8777e8e4caf0a25afd9c635c28925b76079c56015ba6be35a78e484440a1",
-      "cleaned_map_path": "data/processed/cleaned/cleaning_20261027T084605Z/435836e97bfd67c6ec3e44be3c181b95d36e249af2f4f15dcbbb909aeab8f2ea.map.jsonl",
-      "cleaned_map_sha256": "4a9ef067071d3ad471abfc9c08af6b8ffff1cbfa21782c72072b6c30673c881b",
-      "processing_run_id": "cleaning_20261027T084605Z",
+      "cleaned_path": "data/processed/cleaned/cleaning_20261225T171130Z/435836e97bfd67c6ec3e44be3c181b95d36e249af2f4f15dcbbb909aeab8f2ea.jsonl",
+      "cleaned_sha256": "bbc338fef77e53543924727883d1be992be1839c9efcbd305c1ed5c47668531f",
+      "cleaned_map_path": "data/processed/cleaned/cleaning_20261225T171130Z/435836e97bfd67c6ec3e44be3c181b95d36e249af2f4f15dcbbb909aeab8f2ea.map.jsonl",
+      "cleaned_map_sha256": "d71ce282a1115188111f58ceca5fe00515759b8626e4c3f89e2aa0d0bd6ba5d7",
+      "processing_run_id": "cleaning_20261225T171130Z",
       "cleaning_status": "completed_unreviewed",
-      "cleaning_rules_version": "conservative-whitespace-v1",
+      "cleaning_rules_version": "layout-checked-whitespace-v2",
       "quality_flag_counts": {
         "fragmented_short_lines": 7,
         "sparse_text_page": 1
@@ -483,8 +531,8 @@
       "etag": null,
       "last_modified": "Fri, 09 Oct 2026 09:29:02 GMT",
       "original_url_filename": "FlipX-Professional-datasheet-web.pdf",
-      "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/d4a409fe5064a08cced4f5c8c3a6606389481b936ae4f50cb9cc6bb010800669.jsonl",
-      "extracted_sha256": "5cfcc4a6f0127b58b7307ca9dbfd0c17e5952ca78a05e892fb38447a73c0e69b",
+      "extracted_path": "data/interim/extracted/cleaning_20261225T171130Z/v1/d4a409fe5064a08cced4f5c8c3a6606389481b936ae4f50cb9cc6bb010800669.jsonl",
+      "extracted_sha256": "ec70cab8ec85ad515fbaa3bde2ed702619240042355f0412d07a44b5c1ce346d",
       "extraction_status": "completed_unreviewed",
       "extraction_history": [
         {
@@ -497,15 +545,21 @@
           "extracted_sha256": "afabbb433609714d53d6a742588cbf71de99be3ccf79d21cf4676d8e564333ff",
           "extraction_status": "completed_unreviewed",
           "processing_run_id": null
+        },
+        {
+          "extracted_path": "data/interim/extracted/cleaning_20261027T084605Z/v1/d4a409fe5064a08cced4f5c8c3a6606389481b936ae4f50cb9cc6bb010800669.jsonl",
+          "extracted_sha256": "5cfcc4a6f0127b58b7307ca9dbfd0c17e5952ca78a05e892fb38447a73c0e69b",
+          "extraction_status": "completed_unreviewed",
+          "processing_run_id": "cleaning_20261027T084605Z"
         }
       ],
-      "cleaned_path": "data/processed/cleaned/cleaning_20261027T084605Z/d4a409fe5064a08cced4f5c8c3a6606389481b936ae4f50cb9cc6bb010800669.jsonl",
-      "cleaned_sha256": "889822d1e258ef0f8d4b983b225766c3c7d75338a1f1398e616cb8c701c9e115",
-      "cleaned_map_path": "data/processed/cleaned/cleaning_20261027T084605Z/d4a409fe5064a08cced4f5c8c3a6606389481b936ae4f50cb9cc6bb010800669.map.jsonl",
-      "cleaned_map_sha256": "7e8d56439bdbe53a9a13b9b7a7d8163325350798af322163d8912b7e54200a76",
-      "processing_run_id": "cleaning_20261027T084605Z",
+      "cleaned_path": "data/processed/cleaned/cleaning_20261225T171130Z/d4a409fe5064a08cced4f5c8c3a6606389481b936ae4f50cb9cc6bb010800669.jsonl",
+      "cleaned_sha256": "aa9f8c68b9cddeb715ca48371a0815611adc322db062b29211d466af3dff587a",
+      "cleaned_map_path": "data/processed/cleaned/cleaning_20261225T171130Z/d4a409fe5064a08cced4f5c8c3a6606389481b936ae4f50cb9cc6bb010800669.map.jsonl",
+      "cleaned_map_sha256": "ddf665573e83f5a886118761655920f222747551a01ecb6a9d80dbf3dc6b56fa",
+      "processing_run_id": "cleaning_20261225T171130Z",
       "cleaning_status": "completed_unreviewed",
-      "cleaning_rules_version": "conservative-whitespace-v1",
+      "cleaning_rules_version": "layout-checked-whitespace-v2",
       "quality_flag_counts": {},
       "quality_flagged_pages": 0
     },

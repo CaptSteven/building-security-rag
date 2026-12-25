@@ -93,14 +93,19 @@ def attach_index(db, library):
     return None
 
 
+MODEL_CODE = re.compile(r"(?:[a-z]{1,6}\d{4,}[a-z]*|[a-z]{1,6}\d{0,2}-\d{2,}[a-z0-9]*)(?:-[a-z0-9]+)*")
+STANDARD = re.compile(r"(?:ieee|iso|rfc|en|iec|rs|ip|ik|aes|sha|utf|h|cat|wifi|tcp|tls|usb)-?\d")
+
+
 def query_features(question, models):
     # Treat a catalog model as a whole token. M1065-LW is not M1065-L.
     identifiers = {word for model in models for word in model.lower().split()
                    if any(c.isdigit() for c in word) and not word.startswith("family-")}
+    question = re.sub(r"[‐‑–－]", "-", question)
     words = [m.group().lower() for m in TOKEN.finditer(question)]
     requested = identifiers.intersection(words)
     # Resolve common slash notation (e.g. XX-20NB/NBR) only against known model codes.
-    for stem, suffix in re.findall(r"([a-z0-9]+-[a-z0-9]+)/([a-z]+)\b", question.lower()):
+    for stem, suffix in re.findall(r"([a-z0-9]+-[a-z0-9]+)/([a-z]+)(?![a-z0-9])", question.lower()):
         expanded = re.sub("[a-z]+$", "", stem) + suffix
         if expanded in identifiers:
             requested.add(expanded)
@@ -115,16 +120,13 @@ def query_features(question, models):
     counts.update(word for values in hints.values() for word in values.split())
     for name in hints:
         counts.update(tokens(name))
-    return requested, hints, dict(counts.most_common(96))
+    # Inspect the original identifiers before token expansion and term truncation.
+    unknown = {word for word in words if word not in requested
+               and MODEL_CODE.fullmatch(word) and not STANDARD.match(word)}
+    return requested, hints, dict(counts.most_common(96)), unknown
 
 
-def ranked_pages(db, question, scope, args, limit):
-    models = [row[0] for row in db.execute("SELECT DISTINCT model FROM downloaded_pdfs WHERE model IS NOT NULL")]
-    requested, hints, counts = query_features(question, models)
-    # Avoid answering about other products when an absent model is paired with a common term.
-    unknown = {word for word in counts if re.fullmatch(r"[a-z]{1,6}\d{4,}(?:-[a-z0-9]+)*", word)
-               and not word.startswith(("ieee", "iso", "rfc", "en", "iec"))
-               and not any(code.startswith(word + "-") for code in requested)}
+def ranked_pages(db, question, scope, args, limit, requested, hints, counts):
     placeholders = ",".join("?" for _ in counts) or "NULL"
     idf = dict(db.execute(f"SELECT term,idf FROM sparse.terms WHERE term IN ({placeholders})", list(counts)))
     query = unit_vector(counts, idf)
@@ -146,8 +148,6 @@ def ranked_pages(db, question, scope, args, limit):
         FROM cleaned_pages p JOIN assets a USING(run_id,asset_id)
         JOIN devices d ON d.run_id=a.run_id AND d.device_id=a.device_id WHERE """ + scope, args):
         model = (row["model"] or "").lower().split()
-        if unknown:
-            continue
         if requested and not requested.intersection(model):
             continue
         if requested and explicit_mk2 and (("mk" in model and "ii" in model) == exclude_mk2):
@@ -163,8 +163,7 @@ def ranked_pages(db, question, scope, args, limit):
             score += 0.08
         ranking.append((-score, row["run_id"], row["asset_id"], row["page"], row["rowid"]))
     hits = [(pk, -score, scores[pk]) for score, _, _, _, pk in sorted(ranking)[:limit]]
-    return hits, query, {"model_terms": sorted(requested), "unknown_models": sorted(unknown), "translations": hints,
-                         "query_terms": sorted(query)}
+    return hits, query
 
 
 def excerpt(text, query, size=1300):

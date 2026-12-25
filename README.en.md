@@ -42,7 +42,7 @@ Open **http://127.0.0.1:5173/**. Skip snapshot restoration if the catalog alread
 | Document browsing, keyword and hybrid search, DeepSeek Q&A | Human review and complex-table recovery |
 | Sparse vectors for 1,848 pages across 104 documents | OCR and pgvector semantic search over reviewed chunks |
 
-See the [retrieval comparison](reports/evaluation/retrieval_tfidf_v2/README.md) for all 50 development questions. The processing page lists 40 pages without usable search terms. Retrieval is free. Generating answers uses your own DeepSeek key.
+See the [retrieval comparison](reports/evaluation/retrieval_20261225_v3/README.md) for all 50 development questions. The processing page lists 40 pages without usable search terms. Retrieval is free. Generating answers uses your own DeepSeek key.
 
 ## Stack and documentation
 

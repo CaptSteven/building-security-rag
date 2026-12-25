@@ -7,7 +7,7 @@ from pathlib import Path
 from security_rag.config import PROJECT_ROOT as ROOT, settings
 from security_rag.library import SearchBody, search, summary
 
-PILOT = "pilot_20261129_v2"
+PILOT = "pilot_20261225_v3"
 CASES = ROOT / "data/metadata/evaluation" / PILOT / "cases.jsonl"
 SOURCES = [
     "backend/src/security_rag/library.py", "backend/src/security_rag/retrieval.py",

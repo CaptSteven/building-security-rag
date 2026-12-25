@@ -31,3 +31,29 @@ def test_jsonl_reader_preserves_unicode_line_separators_inside_text(tmp_path):
     path=tmp_path/'sample.jsonl'
     path.write_text(''.join(json.dumps(row,ensure_ascii=False)+'\n' for row in rows))
     assert list(read_jsonl(path))==rows
+
+
+def test_join_degrees_requires_contiguous_layout_number_and_matching_context():
+    raw = 'Horizontal\nfield\nof\nview:\n1\n15°\nVertical\nfield\nof\nview:\n6\n1°\n'
+    for layout in ('', 'Other 115° Another 61°', 'view: 1 15°\nview: 6 1°', 'view: 2115°'):
+        text, _, changes = clean_page(raw, lambda: layout)
+        assert text == raw
+        assert 'split_degree_review' in quality_flags(raw, text, changes)
+    layout = 'Horizontal field of view: 115°\nVertical field of view: 61°'
+    text, mapping, changes = clean_page(raw, lambda: layout)
+    assert text == raw.replace('1\n15°','115°').replace('6\n1°','61°')
+    assert changes['join_split_degree'] == 2
+    assert 'degree_layout_checked' in quality_flags(raw, text, changes)
+    assert 'split_degree_review' not in quality_flags(raw, text, changes)
+    assert mapping[-1]['clean_end'] == len(text)
+    for line in mapping:
+        original = raw[line['raw_start']:line['raw_end']]
+        expected = original.rstrip('\n') if 'join_split_degree' in line['operations'] else original
+        assert text[line['clean_start']:line['clean_end']] == expected
+
+
+def test_multi_break_and_adjacent_table_numbers():
+    raw = 'Angle:\n1\n1\n0°\nVoltage\n1\n15 V\n'
+    text, _, changes = clean_page(raw, lambda: 'Angle: 110°')
+    assert text == 'Angle:\n110°\nVoltage\n1\n15 V\n'
+    assert changes['join_split_degree'] == 2

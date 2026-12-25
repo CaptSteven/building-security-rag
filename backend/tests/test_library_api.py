@@ -166,3 +166,57 @@ def test_unsupported_claims_keep_sources_and_skip_generation(indexed_catalog, qu
     data = response.json()
     assert data['evidence'] and data['answer'] is None and data['warnings']
     assert data['generation']['status'] == 'insufficient_evidence'
+
+
+@pytest.mark.parametrize('mode,source', [('hybrid','cleaned'), ('keyword','raw'), ('keyword','cleaned')])
+def test_unknown_model_does_not_fall_back_to_protocol(indexed_catalog, monkeypatch, mode, source):
+    from security_rag import deepseek
+    client, _, _ = indexed_catalog
+    monkeypatch.setattr(deepseek, 'call_official', lambda *a: pytest.fail('unexpected model call'))
+    for code in ['ZZ-999X', 'ZZ9999-X', 'ZZ‑999X', 'ZZ-999X-B']:
+        body = dict(question=f'{code} 支持 ONVIF 吗？', mode=mode, text_source=source)
+        data = client.post('/api/library/ask', json=body, headers={'X-DeepSeek-Key':'fictional-local-test-key'}).json()
+        assert not data['evidence'] and data['generation_blocked']
+        assert data['generation']['status'] == 'insufficient_evidence'
+        assert data['retrieval']['unknown_models'] == [code.lower().replace('‑','-')]
+    body['question'] = 'RS-485 IEEE8023 IP66 H.264 ONVIF'
+    data = client.post('/api/library/search', json=body).json()
+    assert data['evidence'] and not data['generation_blocked']
+
+
+@pytest.mark.parametrize('question', [
+    'What is the price of X1234-LE?', 'What is the PRICE of the X1234-LE ONVIF camera?',
+    'X1234-LE pricing', 'How much does X1234-LE cost?', 'X1234-LE 的市场价是多少？',
+])
+def test_price_guard_both_generation_paths(indexed_catalog, monkeypatch, question):
+    from security_rag import deepseek
+    client, _, _ = indexed_catalog
+    monkeypatch.setattr(deepseek, 'call_official', lambda *a: pytest.fail('unexpected model call'))
+    monkeypatch.setattr(library.Providers, 'answer', lambda *a: pytest.fail('unexpected model call'))
+    body = dict(question=question, mode='hybrid', text_source='cleaned')
+    for route in ('search','ask'):
+        data = client.post('/api/library/'+route, json={**body,'generate':route=='search'},
+                           headers={'X-DeepSeek-Key':'fictional-local-test-key'}).json()
+        assert data['generation_blocked'] and data['answer'] is None
+        assert '报价' in data['warnings'][0]
+
+
+def test_document_export_applies_filters_across_pages(local_library):
+    import csv
+    import io
+    client = local_library
+    for filters in ({}, {'q':'Test','category':'视频监控','brand':'AXIS','kind':'datasheet','extraction':'ready'},
+                    {'extraction':'pending'}, {'category':'门禁'}, {'q':'%'}):
+        result = client.get('/api/library/documents', params={**filters,'page_size':1}).json()
+        export = client.get('/api/library/documents.csv', params=filters)
+        rows = list(csv.reader(io.StringIO(export.content.decode('utf-8-sig'))))[1:]
+        assert len(rows) == result['total']
+        assert [r[1] for r in rows[:1]] == [r['asset_id'] for r in result['items']]
+
+
+def test_unresolved_degree_blocks_raw_generation(local_library):
+    with sqlite3.connect(library.settings().library_database) as db:
+        db.execute("UPDATE pages SET text=? WHERE asset_id='A1'", ('Field of view:\n1\n15°',))
+    result = local_library.post('/api/library/search', json={'question':'view','generate':True}).json()
+    assert 'split_degree_review' in result['evidence'][0]['quality_flags']
+    assert result['generation_blocked'] and result['answer'] is None

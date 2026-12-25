@@ -1,0 +1,43 @@
+{
+  "run_id": "pilot_20261225_v3",
+  "created_at": "2026-12-25T17:14:53.864129+00:00",
+  "documents": 12,
+  "pages": 39,
+  "candidate_chunks": 40,
+  "cases": 50,
+  "by_category": {
+    "视频监控": 3,
+    "门禁": 3,
+    "对讲": 3,
+    "入侵报警": 3
+  },
+  "case_types": {
+    "supported": 36,
+    "insufficient_document": 8,
+    "compatibility_insufficiency": 6
+  },
+  "case_splits": {
+    "dev": 36,
+    "heldout": 14
+  },
+  "formal_human_approved_documents": 0,
+  "formal_index_published": false,
+  "oversize_candidates": 21,
+  "layout_review_candidates": 27,
+  "code_sha256": {
+    "pipelines/evaluation/pilot.py": "a3671aa4c4039b7c1c0976d8e6fec4e1753bdd6becdb4bd4716029eba2bb1161",
+    "pipelines/chunking/rules.py": "c56c6dbdb120b60da78075ed1e018aa42278f08fcafceb83dfdc87976b65bcaa",
+    "database/sqlite/pilot_schema.sql": "c0c0b043f7b69b307ce048b164adb91a78d6fcbada08a5ba13b39f454856d551",
+    "backend/src/security_rag/library.py": "eb97336221096bdc6c5291d6e7768235e91e11bbb8f471c8c46abee372faf542",
+    "uv.lock": "65247333273d17ce62d9543d20ab5d53f7c2dae81a1715071b6f6a332cd8cab5"
+  },
+  "files": {
+    "data/metadata/evaluation/pilot_20261225_v3/cases.jsonl": "db23299a036f4bf7f0097c0e1bea60d71cd03071c29dcbcb3309fdc29a5aced5",
+    "data/metadata/evaluation/pilot_20261225_v3/pages.jsonl": "c699ddde62b977384b0af22686e09c996b7b7b08f8d6e8a5e89ee166052eb946",
+    "data/metadata/evaluation/pilot_20261225_v3/documents.json": "87ad90874eabc0ef99cfcf6b041df27ad28fca3c6e4eeee9134c44d9ae52e8b1",
+    "data/metadata/evaluation/pilot_20261225_v3/rules.json": "e898825abe17ece3ada963d83daeb09d35710ea49e8627028b299224052d867c",
+    "data/metadata/evaluation/pilot_20261225_v3/seed.json": "f6910ccefbe6df960a0e938b45bb357c633be1ccca08e2c3da3e832a9210ce20",
+    "data/processed/chunks/pilot_20261225_v3/candidates.jsonl": "883bef3af9fa9acc1b832dfc6534762f63de903caa6623116bb2d4dbb65cdcb9",
+    "database/sqlite/pilot_20261225_v3/pilot.sqlite3": "fb266384a8bf5352d6bc5b2f1d088a2a0f234a9ac88cb41a8f392ff0002083a8"
+  }
+}

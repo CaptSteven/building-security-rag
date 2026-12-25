@@ -1,6 +1,6 @@
 # 楼宇安保设备 RAG 知识库
 
-当前 `/api/library` 从只读 SQLite 总库检索 110 份资料。页级混合检索使用独立的 TF-IDF 索引，覆盖 104 份资料的 1,848 页。详见[本地启动与查询](../docs/frontend-backend.md)和[检索评测](../reports/evaluation/retrieval_tfidf_v2/README.md)。
+当前 `/api/library` 从只读 SQLite 总库检索 110 份资料。页级混合检索使用独立的 TF-IDF 索引，覆盖 104 份资料的 1,848 页。详见[本地启动与查询](../docs/frontend-backend.md)和[检索评测](../reports/evaluation/retrieval_20261225_v3/README.md)。
 
 早期后端原型见下方。`backend/examples/demo-camera.json` 仍是虚构测试数据，不计入真实资料库。历史分步流程见 [数据处理流程](../docs/history/data-pipeline-20261021.md)。
 
