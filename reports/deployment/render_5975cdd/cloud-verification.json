@@ -1,0 +1,152 @@
+{
+  "url": "https://sentinel-security-rag.onrender.com",
+  "service_id": "srv-dbhfu6o473hc739sultg",
+  "deploy_id": "dep-dcn9n63tqb8s73ccvcc0",
+  "deployed_commit": "5975cdd77fca2e4019ae73ece602cfd08084d227",
+  "plan": "Free",
+  "render_status": "Deploy succeeded | Live",
+  "render_health_check_status": 200,
+  "browser": {
+    "question": "A1601 资料列出哪些 ONVIF Profile？",
+    "first_evidence": "B0038",
+    "first_page": 2,
+    "contains": "ONVIF® Profile C and ONVIF® Profile A",
+    "pdf_rendered_page": 2,
+    "pdf_pages": 2
+  },
+  "api": {
+    "endpoint": "POST /api/library/search",
+    "matched_local_evidence_identifiers_offsets_and_hashes": true,
+    "model_api_called": false,
+    "index": {
+      "version": "page-tfidf-v2",
+      "library_sha256": "6595673a857a6bcd91b9971fff7a205577527300312d0634112a14bf49ff21b5",
+      "documents": 104,
+      "pages": 1848,
+      "vocabulary": 17886
+    },
+    "checks": {
+      "onvif": {
+        "request": {
+          "question": "A1601 资料列出哪些 ONVIF Profile？",
+          "category": "门禁",
+          "brand": "AXIS",
+          "kind": "datasheet",
+          "protocol": "ONVIF",
+          "mode": "hybrid",
+          "text_source": "cleaned",
+          "top_k": 5,
+          "generate": false
+        },
+        "generation_blocked": false,
+        "evidence": [
+          {
+            "run_id": "bulk_pdf_20261027T074245Z",
+            "asset_id": "B0038",
+            "page": 2,
+            "start": 1308,
+            "end": 2608,
+            "page_sha256": "11eaa7b9e82e67fa81c9a05fa372a006c3104df98246ae09b39d071c8b99fccb",
+            "sha256": "f90c9e062deaed60b4df1ee8f3826458702b71ee35f0f082476958f1a485cbf3"
+          },
+          {
+            "run_id": "bulk_pdf_20261027T074245Z",
+            "asset_id": "B0038",
+            "page": 1,
+            "start": 0,
+            "end": 927,
+            "page_sha256": "2d808cf986450183702699242b669ad9b8c46f72b49648a4cc3c09ff76700961",
+            "sha256": "f90c9e062deaed60b4df1ee8f3826458702b71ee35f0f082476958f1a485cbf3"
+          }
+        ]
+      },
+      "camera": {
+        "request": {
+          "question": "M2025-LE 水平与垂直视场角是多少？",
+          "mode": "hybrid",
+          "text_source": "cleaned",
+          "top_k": 5,
+          "generate": false
+        },
+        "generation_blocked": false,
+        "evidence": [
+          {
+            "run_id": "bulk_pdf_20261027T074245Z",
+            "asset_id": "B0086",
+            "page": 1,
+            "start": 0,
+            "end": 895,
+            "page_sha256": "88f45e3ebda0531e3873e6561a417bcf968e71eea9002bdba97a3a7c3e4b8619",
+            "sha256": "45712b96cc78a4e964661b7a72e26603c40aee63c2b1825f52d1c0b880fedc3a"
+          },
+          {
+            "run_id": "bulk_pdf_20261027T074245Z",
+            "asset_id": "B0086",
+            "page": 2,
+            "start": 0,
+            "end": 1300,
+            "page_sha256": "fc6c5ec20fd7f79e9532b0e43cc984e9f6cae6e9586818e3b60d7a295f315b4f",
+            "sha256": "45712b96cc78a4e964661b7a72e26603c40aee63c2b1825f52d1c0b880fedc3a"
+          }
+        ]
+      },
+      "out_of_scope": {
+        "request": {
+          "question": "A1210 的市场价是多少？",
+          "mode": "hybrid",
+          "text_source": "cleaned",
+          "top_k": 5,
+          "generate": false
+        },
+        "generation_blocked": true,
+        "evidence": [
+          {
+            "run_id": "security_sample_20261027T070841Z",
+            "asset_id": "A004",
+            "page": 1,
+            "start": 0,
+            "end": 954,
+            "page_sha256": "c4e54229b78a19e3c20cde67f3791069c8493cdf66b94388b82fbed052b4b340",
+            "sha256": "50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00"
+          },
+          {
+            "run_id": "security_sample_20261027T070841Z",
+            "asset_id": "A004",
+            "page": 2,
+            "start": 0,
+            "end": 1300,
+            "page_sha256": "2a93959ae701c23eea816c97c7d16d9d129cf6afc585e430c14f9ba1b6d64f09",
+            "sha256": "50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00"
+          },
+          {
+            "run_id": "security_sample_20261027T070841Z",
+            "asset_id": "A004",
+            "page": 3,
+            "start": 0,
+            "end": 1300,
+            "page_sha256": "72e04fbd912cbee2cab77fa2d2976a9799e0cdf44dc236af238e79e86d1c3860",
+            "sha256": "50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00"
+          },
+          {
+            "run_id": "security_sample_20261027T070841Z",
+            "asset_id": "A004",
+            "page": 4,
+            "start": 0,
+            "end": 1300,
+            "page_sha256": "efaeef983f9f89026dda803a46acdfdd00c530ad2bd418b456622c91af4b904d",
+            "sha256": "50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00"
+          },
+          {
+            "run_id": "security_sample_20261027T070841Z",
+            "asset_id": "A004",
+            "page": 5,
+            "start": 0,
+            "end": 18,
+            "page_sha256": "13399bd8afb7dda369742ab94d7e3b6bc9c4b767c2862d05a9030298eeb7bc9e",
+            "sha256": "50afbe4f9873d188324acd8ecca0d6873b913d29273988206833d0bee3c6ac00"
+          }
+        ]
+      }
+    }
+  }
+}

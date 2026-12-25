@@ -52,3 +52,9 @@ docker run --rm -p 10000:10000 sentinel-security-rag:render
 设置页支持用户自己的会话 Key，/ask 启用有引用的回答；后端仍不提供写入数据库管理接口，未开放 PostgreSQL 稠密向量查询。服务不需要配置或公布公共 DeepSeek Key。
 
 DeepSeek 版本已于 2026-10-29 部署成功：提交 cdfc51c2def659f97c86090a1954153c3c346bd0，部署 dep-dbhv6hoae00c739uhm1g。线上健康检查 200，/ask 和 /deepseek/check 无 Key 返回 401，无证据请求确认跳过生成。真实付费生成尚待用户在页面输入有效 Key 后验收，详见 reports/development/deepseek_20261029/verification.json。
+
+## 页级混合检索上线记录
+
+Render 免费服务已部署 [5975cdd](https://github.com/CaptSteven/building-security-rag/commit/5975cdd77fca2e4019ae73ece602cfd08084d227)。构建阶段从资料快照生成 104 份资料、1,848 页的 TF-IDF 索引。健康检查返回 200。
+
+公网实测 A1601 的 ONVIF 问题，第一条证据含 Profile C 和 Profile A，原件跳到第 2 页。另对照了带筛选的门禁问题、摄像机视场角问题和价格问题。三次请求的来源编号、页码、字符区间及哈希均与本地一致。未发起付费生成。详见[部署和验证记录](../reports/deployment/render_5975cdd/cloud-verification.json)。
